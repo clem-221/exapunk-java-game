@@ -1,12 +1,17 @@
 package exapunks;
 
+import java.io.File;
+
 class Robot {
     private int x;
     private int y;
+    private int p;
+    private File file;
+    private int t; 
     
-    public Robot(int startX, int startY) {
-        this.x = startX;
-        this.y = startY;
+    public Robot(int x, int y, int p, File file, int t) {
+        this.x = x;
+        this.y = y;
     }
     
     public void move(String direction) {
