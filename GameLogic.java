@@ -1,12 +1,37 @@
 package exapunks;
+import exapunks.Instruction;
 
 public class GameLogic {
-    public static void main(String[] args) {
-        RobotMemoryModel memoryModel = new RobotMemoryModel();
-        Robot robot = new Robot(0, 0);
-        memoryModel.addRobot(robot);
-        
-        memoryModel.executeInstruction("RIGHT", robot);
-        // Continuer avec la logique du jeu, exécuter d'autres instructions, etc.
-    }
+		private  Robot robot;
+		private Joueur joueur;
+		private Map map;
+		
+		public GameLogic(Robot robot, Joueur joueur, Map map) {
+			this.robot = robot;
+			this.joueur = joueur;
+			this.map = map;
+		}
+		
+		public void runGame(String instructions) {
+			//decoupe chaque bloc d'instruction en lignes
+			String[] instructionArray = instructions.split("\n");
+		
+		for (String instruction : instructionArray) {
+			//découpe chaque instruction en mots 
+			String[] parts = instructions.split("\\s+");
+		//verifier le type d'instruction (vide ou pas)
+		if (parts.length > 0) {
+			Instruction.execute(parts, robot);
+		} else {
+					System.out.println("Erreur : Type d'instrcution incorrect : " + parts[0]);
+			}
+			
+			displayPosition();
+		}
+	}
+	
+	private void displayPosition() {
+		//permet d'afficher la position actuelle du robot
+		System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");
+	}
 }
