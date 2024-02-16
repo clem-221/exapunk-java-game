@@ -12,26 +12,29 @@ class Robot {
     public Robot(int x, int y, int p, File file, int t) {
         this.x = x;
         this.y = y;
+        this.p = p;
+        this.t = t;
+        this.file = file;
     }
     
-    public void move(String direction) {
-        switch (direction) {
-            case "UP":
-                y -= 1;
-                break;
-            case "DOWN":
-                y += 1;
-                break;
-            case "LEFT":
-                x -= 1;
-                break;
-            case "RIGHT":
-                x += 1;
-                break;
-            default:
-                System.out.println("Direction inconnue: " + direction);
-        }
+    public getX(){
+        return x;
     }
-    
+
+    public getY(){
+        return y;
+    }
+
+    public getP(){
+        return p;
+    }
+
+    public setX(int x){
+        this.x = x;
+    }
+
+    public setY(int y){
+        this.y = y;
+    }
     // Getters pour x et y si nécessaire
 }
