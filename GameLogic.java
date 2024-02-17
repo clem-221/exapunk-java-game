@@ -18,7 +18,7 @@ public class GameLogic {
 		
 		for (String instruction : instructionArray) {
 			//découpe chaque instruction en mots 
-			String[] parts = instructions.split("\\s+");
+			String[] parts = instruction.split("\\s+");
 		//verifier le type d'instruction (vide ou pas)
 		if (parts.length > 0) {
 			Instruction.execute(parts, robot);

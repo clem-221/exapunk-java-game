@@ -12,9 +12,43 @@ public class Main {
 		    memoryModel.addRobot(robot2);
 		    
 		   // crée une instance de la classe Gamelogic avec les 2 robots
-		    GameLogic gameLogic1 = new GameLogic(robot1)
-		    GameLogic gameLogic2 = new GameLogic(robot2)
-		//lire l'entrée de l'utilisateur
+		    GameLogic gameLogic1 = new GameLogic(robot1);
+		    GameLogic gameLogic2 = new GameLogic(robot2);
+	
+//Version textuelle du jeu (avant interface graphique)
+
+		//crée les scanners pour la saisie des instructions des robots
+		Scanner scanner1 = new Scanner(System.in);
+		Scanner scanner2 = new Scanner(System.in);
+		
+		//boucle pour la saisie d'instructions et l'execution d'un pas du robot à chaque entrée 
+		while (true) {
+			//saisie et execution pour le robot 1
+			System.out.println("Entrez le code assembleur pour le robot 1 ou 'EXIT' pour quiter : ");
+			String instruction1 = scanner1.nexline().toUpperCase();
+			if (instruction1.equals("EXIT")) {
+				break;
+			}
+			gameLogic1.runGame(instruction1);
+			System.out.println("Position actuelle du Robot 1 : x=" + robot1.getX() + ", y = " + robot1.getY());
+			
+			//saisie et execution pour le robot 2  
+		System.out.println("Entrez le code assembleur pour le robot 2 ou 'EXIT' pour quiter : ");
+			String instruction2 = scanner2.nexline().toUpperCase();
+			if (instruction2.equals("EXIT")) {
+				break;
+			}
+			gameLogic2.runGame(instruction1);
+			System.out.println("Position actuelle du Robot 2 : x=" + robot2.getX() + ", y = " + robot2.getY());
+		}
+		
+		//ferme les scanners 
+		scanner1.close();
+		scanner2.close();
+	}
+}
+		
+/*		//lire l'entrée de l'utilisateur
 		    Scanner scanner1 = new Scanner(System.in);
 		// Demande au joueur d'entrer une instruction
 		    System.out.println("entrez l'instruction de deplacement du robot 1 : ");
@@ -61,4 +95,4 @@ public class Main {
         	scanner2.close();
 	}
 }
-
+*/
