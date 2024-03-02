@@ -1,11 +1,22 @@
-import java.awt.*;
-import javax.swing.*;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Container;
+import java.awt.GridLayout;
+
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 
 public class Exapunk extends JFrame {
     JPanel zoneExecution = new JPanel(new BorderLayout());
-    JPanel zoneEdition = new JPanel(new GridLayout(100,1, 0, 20));
+    JPanel zoneEdition = new JPanel(new GridLayout(10,1, 0, 20));
     Zone_boutons zoneBoutons = new Zone_boutons();
-    Editeur_de_texte editeur = new Editeur_de_texte();
+    Editeur_de_texte exa_1 = new Editeur_de_texte();
+    Editeur_de_texte exa_2 = new Editeur_de_texte();
+    ZoneMission mission = new ZoneMission();
+
 
     public Exapunk(){
         super( "Exapunk");
@@ -15,10 +26,18 @@ public class Exapunk extends JFrame {
         
         /*Modification de la zone d'édition */
         zoneEdition.setOpaque(true); // Rend la zone d'édition opaque
-        zoneEdition.setBackground(new Color(82, 104, 101)); // Définir la couleur RVB (82, 104, 101) comme couleur de fond    
-        zoneEdition.add(editeur);
-        zoneEdition.add(new Editeur_de_texte());
+        zoneEdition.setBackground(new Color(82, 104, 101)); // Définir la couleur RVB (82, 104, 101) comme couleur de fond 
+         
+        exa_1.setName("EXA 1");  
+        exa_2.setName("EXA 2"); 
+       
+
+        zoneEdition.add(exa_1);
+        zoneEdition.add(exa_2);
         zoneEdition.setBorder(BorderFactory.createEmptyBorder(10,10,10,30));
+
+        mission.add(mission.getZoneMission());
+        zoneEdition.add("South", mission);
 
         JScrollPane scrollPane = new JScrollPane(zoneEdition);
         scrollPane.setBackground(new Color(82, 104, 101));
@@ -30,7 +49,7 @@ public class Exapunk extends JFrame {
 
         zoneExecution.add("Center", new Zone_de_jeu());
         zoneExecution.add("South", zoneBoutons);
-        zoneExecution.setBorder(BorderFactory.createEmptyBorder(20,100,100,100));
+        zoneExecution.setBorder(BorderFactory.createEmptyBorder(15,50,0,50));
         cf.add("Center", zoneExecution);
 
         /* Rend la fenêtre visible  */
