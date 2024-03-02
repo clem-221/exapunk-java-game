@@ -1,3 +1,4 @@
+
 import java.awt.*;
 import javax.swing.*;
 
@@ -33,7 +34,7 @@ public class Zone_boutons extends JPanel{
         stop.setForeground(new Color(133, 142, 158));
 
 
-        setBorder(BorderFactory.createEmptyBorder(50,400,50,400));
+        setBorder(BorderFactory.createEmptyBorder(20,400,10,400));
         setOpaque(false);
     }
 
