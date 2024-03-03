@@ -13,28 +13,29 @@ class Robot {
         this.x = x;
         this.y = y;
         this.p = p;
-        this.t = t;
         this.file = file;
+        this.t = t;
     }
     
-    public getX(){
+    public int getX(){
         return x;
     }
 
-    public getY(){
+    public int getY(){
         return y;
     }
 
-    public getP(){
+    public int getP(){
         return p;
     }
 
-    public setX(int x){
+    public void setX(int x){
         this.x = x;
     }
 
-    public setY(int y){
+    public void setY(int y){
         this.y = y;
     }
-    // Getters pour x et y si nécessaire
+    
 }
+
