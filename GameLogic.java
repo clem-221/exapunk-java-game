@@ -3,12 +3,10 @@ import exapunks.Instruction;
 
 public class GameLogic {
 		private  Robot robot;
-		private Joueur joueur;
 		private Map map;
 		
-		public GameLogic(Robot robot, Joueur joueur, Map map) {
+		public GameLogic(Robot robot, Map map) {
 			this.robot = robot;
-			this.joueur = joueur;
 			this.map = map;
 		}
 		
