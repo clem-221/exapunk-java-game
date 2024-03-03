@@ -1,5 +1,4 @@
 package exapunks;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,39 +10,31 @@ public class Map {
         // Initialisation du niveau avec des terrains vides par défaut
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                terrains[i][j] = new Terrain(TerrainType.VIDE);
+                terrains[i][j] = new Terrain(false); // Terrain vide par défaut
             }
         }
     }
 
+    // Méthode pour charger un niveau avec des obstacles et un objectif
     public void chargerNiveau() {
         // Exemple de génération ou de chargement de niveau
-        // Ici, nous allons simplement définir quelques murs et un objectif de manière arbitraire
-        terrains[1][1] = new Terrain(TerrainType.MUR);
-        terrains[2][2] = new Terrain(TerrainType.MUR);
-        terrains[3][3] = new Terrain(TerrainType.OBJECTIF);
+        // Ici, on définit simplement quelques terrains de manière arbitraire
+        terrains[1][1] = new Terrain(true);
+        terrains[2][2] = new Terrain(true);
+        terrains[3][3] = new Terrain(false);
     }
 
-    // Méthode pour afficher la carte dans la console (pour le debug ou l'affichage texte)
+    // Méthode pour afficher la carte dans la console
     public void afficher() {
         for (Terrain[] ligne : terrains) {
             for (Terrain terrain : ligne) {
-                switch (terrain.getType()) {
-                    case VIDE:
-                        System.out.print(" ");
-                        break;
-                    case MUR:
-                        System.out.print("#");
-                        break;
-                    case OBJECTIF:
-                        System.out.print("O");
-                        break;
+                if (terrain.isEstObstacle()) {
+                    System.out.print("#"); // Afficher un obstacle
+                } else {
+                    System.out.print(" "); // Afficher un espace vide
                 }
             }
             System.out.println();
         }
     }
-
-    // on ajoutera d'autres choses  apres concertation
 }
-
