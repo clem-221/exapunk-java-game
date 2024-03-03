@@ -1,20 +1,34 @@
 package exapunks;
 
 import java.io.File;
+import java.util.ArrayList;
 
-class Robot {
+public class Robot {
+    //coordonées du robot
     private int x;
     private int y;
+    //entier privé du robot
     private int p;
+    //fichier tenu par le robot
     private File file;
-    private int t; 
+    //entier global a tous les robots
+    private int t;
+    //True si le robot est en "vie" false sinon 
+    private bool status;
+
+    private bool test;
+
+    private ArrayList<Instruction> instructions;
     
-    public Robot(int x, int y, int p, File file, int t) {
+    public Robot(int x, int y, File file, int t) {
         this.x = x;
         this.y = y;
-        this.p = p;
-        this.file = file;
+        this.p = 0;
         this.t = t;
+        this.file = file;
+        status = true;
+        test = false;
+        instructions = new ArrayList<>();
     }
     
     public int getX(){
@@ -27,6 +41,14 @@ class Robot {
 
     public int getP(){
         return p;
+    }   
+
+    public bool getTest(){
+        return test;
+    }
+
+    public ArrayList getInstruction(){
+        return instructions;
     }
 
     public void setX(int x){
@@ -36,6 +58,24 @@ class Robot {
     public void setY(int y){
         this.y = y;
     }
-    
-}
 
+    public void setP(int p){
+        this.p = p;
+    }
+
+    public void setT(int t){
+        this.t = t;
+    }
+
+    public void changeStatus(){
+        this.status = !status;
+    }
+
+    public void setTest(bool test){
+        this.test = test;
+    }
+
+    public void addInstruction(Instruction instru){
+        instructions.add(instru);
+    }
+}

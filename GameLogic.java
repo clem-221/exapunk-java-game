@@ -1,16 +1,22 @@
 package exapunks;
-import exapunks.Instruction;
+import java.util.ListIterator;
+import java.util.Random;
+import exapunks.*;
+
+
 
 public class GameLogic {
-		private  Robot robot;
+
+		private Robot robot;
 		private Map map;
 		
 		public GameLogic(Robot robot, Map map) {
+			
 			this.robot = robot;
 			this.map = map;
 		}
 		
-		public void runGame(String instructions) {
+		public void parsing(String instructions, Robot robot) {
 			//decoupe chaque bloc d'instruction en lignes
 			String[] instructionArray = instructions.split("\n");
 		
@@ -18,18 +24,59 @@ public class GameLogic {
 			//découpe chaque instruction en mots 
 			String[] parts = instruction.split("\\s+");
 		//verifier le type d'instruction (vide ou pas)
-		if (parts.length > 0) {
-			Instruction.execute(parts, robot);
-		} else {
-					System.out.println("Erreur : Type d'instrcution incorrect : " + parts[0]);
+			if (parts.length > 0) {
+				String action = parts[0];
+				String[] argument = new String[parts.length - 1];
+				for (int i = 1; i<parts.length; i++){
+					argument[i-1] = parts[i];
+				}
+				Instruction instru = new Instruction(action, argument);
+				robot.addInstruction(instru);
+				//Instruction.execute(parts, robot);
+			} 
+			else {
+				System.out.println("Erreur : Type d'instrcution incorrect : " + parts[0]);
 			}
 			
 			displayPosition();
 		}
 	}
-	
-	private void displayPosition() {
-		//permet d'afficher la position actuelle du robot
-		System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");
-	}
+		public void execution(Robot robot1, Robot robot2){
+			ListIterator<Instruction> list1 = robot1.getInstruction().listIterator();
+			ListIterator<Instruction> list2 = robot2.getInstruction().listIterator();
+			while(list1.hasNext()&&list2.hasNext()){
+				int rand1 = randomGen(1, 100);
+				int rand2 = randomGen(1, 100);
+				if(rand1<=rand2){
+					Instruction.executeInstruction(robot2, list2.next(), map);
+					Instruction.executeInstruction(robot1, list1.next(), map);
+				}
+				else{
+					Instruction.executeInstruction(robot1, list1.next(), map);
+					Instruction.executeInstruction(robot2, list2.next(), map);
+				}
+			}
+			if (!(list1.hasNext())) {
+				while (list2.hasNext()){
+					Instruction.executeInstruction(robot2, list2.next(), map);
+				}
+			}
+			if (!(list2.hasNext())) {
+				while (list1.hasNext()){
+					Instruction.executeInstruction(robot1, list1.next(), map);
+				}
+			}
+		}
+
+		int randomGen(int borneInf, int borneSup){
+			Random random = new Random();
+ 			int nb;
+ 			nb = borneInf+random.nextInt(borneSup-borneInf);
+ 			return nb;
+		}
+
+		private void displayPosition() {
+			//permet d'afficher la position actuelle du robot
+			System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");
+		}
 }
