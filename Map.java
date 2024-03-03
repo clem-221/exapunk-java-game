@@ -44,6 +44,6 @@ public class Map {
         }
     }
 
-    // on ajoutera d'autres méthodes apres concertation
+    // on ajoutera d'autres choses  apres concertation
 }
 
