@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Map {
-    private Terrain[][] terrains;
+    public Terrain[][] terrains;
 
     public Map(int largeur, int hauteur) {
         terrains = new Terrain[hauteur][largeur];

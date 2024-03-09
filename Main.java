@@ -5,8 +5,8 @@ public class Main {
   public static void main(String[] args) {
 		    RobotMemoryModel memoryModel = new RobotMemoryModel();
 		    /*crée deux instances de la classe Robot avec des coordonnes initiales */
-		    Robot robot1 = new Robot(0, 0);
-		    Robot robot2 = new Robot(0, 0); 
+		    Robot robot1 = new Robot(0, 0,u,0);
+		    Robot robot2 = new Robot(0, 0,x,0); 
 		   // ajoute les robots au modele de memoire
 		    memoryModel.addRobot(robot1);
 		    memoryModel.addRobot(robot2);

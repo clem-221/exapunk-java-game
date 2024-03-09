@@ -1,4 +1,5 @@
 package exapunks;
+
 import java.util.ArrayList;
 import java.util.ListIterator;
 import exapunks.*;
@@ -28,7 +29,7 @@ public class Instruction {
         	case "SUBI":
         		executerSubstract(robot, instru.arguments);
         		break;
-        	case "JUMP":
+		case "JUMP":
         		executerJump(robot, instru.arguments);
         		break;
         	case "FJMP":
@@ -49,7 +50,7 @@ public class Instruction {
 			robot.changeStatus();
 		}
 		else{
-			if (Character.isNumeric(arguments[1])){
+			if (isNumeric(arguments[1])){
 				switch (arguments[0]){
 					case ("P"):
 						robot.setP(Integer.valueOf(arguments[1]));
@@ -87,7 +88,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-				if (Character.isNumeric(arguments[1])){
+				if (isNumeric(arguments[1])){
 					/*additionne le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (arguments[0]){
@@ -155,7 +156,7 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-				if (Character.isNumeric(arguments[0])){
+				if (isNumeric(arguments[0])){
 					robot.setP(robot.getP() + 	Integer.valueOf(arguments[1]));
 				}
 				else{
@@ -173,7 +174,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-				if (Character.isNumeric(arguments[1])){
+				if (isNumeric(arguments[1])){
 					/*multiplie le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (arguments[0]){
@@ -241,7 +242,7 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-				if (Character.isNumeric(arguments[0])){
+				if (isNumeric(arguments[0])){
 					robot.setP(robot.getP() * 	Integer.valueOf(arguments[1]));
 				}
 				else{
@@ -259,7 +260,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-				if (Character.isNumeric(arguments[1])){
+				if (isNumeric(arguments[1])){
 					/*soustrait le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (arguments[0]){
@@ -327,7 +328,7 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-				if (Character.isNumeric(arguments[0])){
+				if (isNumeric(arguments[0])){
 					robot.setP(robot.getP() - 	Integer.valueOf(arguments[1]));
 				}
 				else{
@@ -350,35 +351,35 @@ public class Instruction {
 			robot.changeStatus();
     	}
 		else{
-			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers;
+			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers();
 			if (link.contains(arguments[0])){
-				switch (arguments[0]){
+				switch (Integer.valueOf(arguments[0])){
 					case (1):
 						//deplacement vers le haut
 						robot.setY(robot.getY()+1);
-						map.terrains[robot.getX][robot.getY-1].setEstObstacle(false);
-						map.terrains[robot.getX][robot.getY].setEstObstacle(true);
+						map.terrains[robot.getX()][robot.getY()-1].setEstObstacle(false);
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
 					case (2):
 						//deplacement vers le droite
 						robot.setX(robot.getX()+1);
-						map.terrains[robot.getX-1][robot.getY].setEstObstacle(false);
-						map.terrains[robot.getX][robot.getY].setEstObstacle(true);
+						map.terrains[robot.getX()-1][robot.getY()].setEstObstacle(false);
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
 					case (3):
 						//deplacement vers le bas
 						robot.setY(robot.getY()-1);
-						map.terrains[robot.getX][robot.getY+1].setEstObstacle(false);
-						map.terrains[robot.getX][robot.getY].setEstObstacle(true);
+						map.terrains[robot.getX()][robot.getY()+1].setEstObstacle(false);
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
 					case (4):
 						//deplacement vers la gauche
 						robot.setX(robot.getX()-1);
-						map.terrains[robot.getX+1][robot.getY].setEstObstacle(false);
-						map.terrains[robot.getX][robot.getY].setEstObstacle(true);
+						map.terrains[robot.getX()+1][robot.getY()].setEstObstacle(false);
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
 					default:
@@ -389,4 +390,12 @@ public class Instruction {
 			}
 		}
 	}
+    public static boolean isNumeric(String str){
+    	try{
+		Double.parseDouble(str);
+		return true;
+	} catch(NumberFormatException e){
+		return false;
+	}
+    }
 }

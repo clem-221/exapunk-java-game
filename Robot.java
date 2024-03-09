@@ -14,9 +14,9 @@ public class Robot {
     //entier global a tous les robots
     private int t;
     //True si le robot est en "vie" false sinon 
-    private bool status;
+    private boolean status;
 
-    private bool test;
+    private boolean test;
 
     private ArrayList<Instruction> instructions;
     
@@ -35,6 +35,10 @@ public class Robot {
         return x;
     }
 
+    public int getT(){
+	    return t;
+    }
+
     public int getY(){
         return y;
     }
@@ -43,7 +47,7 @@ public class Robot {
         return p;
     }   
 
-    public bool getTest(){
+    public boolean getTest(){
         return test;
     }
 
@@ -68,10 +72,10 @@ public class Robot {
     }
 
     public void changeStatus(){
-        this.status = !status;
+       this.status = !status;
     }
 
-    public void setTest(bool test){
+    public void setTest(boolean test){
         this.test = test;
     }
 
