@@ -4,6 +4,13 @@ import java.util.List;
 
 public class Map {
     public Terrain[][] terrains;
+    
+    
+    //position initiale des deux robots
+    public int x1;
+    public int y1;
+    public int x2;
+    public int y2;
 
     public Map(int largeur, int hauteur) {
         terrains = new Terrain[hauteur][largeur];
@@ -24,6 +31,21 @@ public class Map {
         terrains[3][3] = new Terrain(false);
     }
 
+    public int getX1(){
+        return x1;
+    }
+
+    public int getY1(){
+        return y1;
+    }
+
+    public int getX2(){
+        return x2;
+    }
+
+    public int getY2(){
+        return y2;
+    }
     // Méthode pour afficher la carte dans la console
     public void afficher() {
         for (Terrain[] ligne : terrains) {

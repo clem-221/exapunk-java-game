@@ -15,39 +15,35 @@ public class Instruction {
     }
 	
     public static void executeInstruction(Robot robot, Instruction instru, Map map) {
-        
-		switch (instru.action) {
-			case "COPY":
-        		executerCopy(robot, instru);
-        		break;
-        	case "ADDI":
-        		executerAdd(robot, instru);
-        		break;
-        	case "MULI":
-        		executerMultiply(robot, instru);
-        		break;
-        	case "SUBI":
-        		executerSubstract(robot, instru);
-        		break;
-<<<<<<< HEAD
-		case "JUMP":
-        		executerJump(robot, instru.arguments);
-=======
-        	case "JUMP":
-        		executerJump(robot, instru);
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
-        		break;
-        	case "FJMP":
-        		executerFJump(robot, instru);
-        		break;
-        	case "LINK":
-        		executerLink(robot, instru, map);
-        		break;
-			case "TJUMP":
-				executerTJump(robot, instru);
-				break;
-        	default: System.out.println("Erreur : Action non reconnue : " + instru.action);
-        }
+        if (robot.getStatus()){
+			switch (instru.action) {
+				case "COPY":
+        			executerCopy(robot, instru);
+        			break;
+        		case "ADDI":
+        			executerAdd(robot, instru);
+        			break;
+        		case "MULI":
+        			executerMultiply(robot, instru);
+        			break;
+        		case "SUBI":
+        			executerSubstract(robot, instru);
+        			break;
+        		case "JUMP":
+        			executerJump(robot, instru);
+        			break;
+        		case "FJMP":
+        			executerFJump(robot, instru);
+        			break;
+        		case "LINK":
+        			executerLink(robot, instru, map);
+        			break;
+				case "TJUMP":
+					executerTJump(robot, instru);
+					break;
+        		default: System.out.println("Erreur : Action non reconnue : " + instru.action);
+       		}
+		}
     }
     
     //Methodes pour les actions 
@@ -58,13 +54,8 @@ public class Instruction {
 			robot.changeStatus();
 		}
 		else{
-<<<<<<< HEAD
-			if (isNumeric(arguments[1])){
-				switch (arguments[0]){
-=======
-			if (Character.isNumeric(instru.arguments[1])){
+			if (isNumeric(instru.arguments[1])){
 				switch (instru.arguments[0]){
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
 					case ("P"):
 						robot.setP(Integer.valueOf(instru.arguments[1]));
 						break;
@@ -101,11 +92,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-<<<<<<< HEAD
-				if (isNumeric(arguments[1])){
-=======
-				if (Character.isNumeric(instru.arguments[1])){
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
+				if (isNumeric(instru.arguments[1])){
 					/*additionne le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (instru.arguments[0]){
@@ -173,13 +160,8 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-<<<<<<< HEAD
-				if (isNumeric(arguments[0])){
-					robot.setP(robot.getP() + 	Integer.valueOf(arguments[1]));
-=======
-				if (Character.isNumeric(instru.arguments[0])){
+				if (isNumeric(instru.arguments[0])){
 					robot.setP(robot.getP() + 	Integer.valueOf(instru.arguments[1]));
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
@@ -196,11 +178,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-<<<<<<< HEAD
-				if (isNumeric(arguments[1])){
-=======
-				if (Character.isNumeric(instru.arguments[1])){
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
+				if (isNumeric(instru.arguments[1])){
 					/*multiplie le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (instru.arguments[0]){
@@ -268,13 +246,8 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-<<<<<<< HEAD
-				if (isNumeric(arguments[0])){
-					robot.setP(robot.getP() * 	Integer.valueOf(arguments[1]));
-=======
-				if (Character.isNumeric(instru.arguments[0])){
+				if (isNumeric(instru.arguments[0])){
 					robot.setP(robot.getP() * 	Integer.valueOf(instru.arguments[1]));
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
@@ -291,11 +264,7 @@ public class Instruction {
         }
 		else{
 			if(l==3){
-<<<<<<< HEAD
-				if (isNumeric(arguments[1])){
-=======
-				if (Character.isNumeric(instru.arguments[1])){
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
+				if (isNumeric(instru.arguments[1])){
 					/*soustrait le label de l'argument 1 avec la valeur de l'argument 2 
 					et on stocke le resultat dans le label de l'argument 3*/
 					switch (instru.arguments[0]){
@@ -363,13 +332,8 @@ public class Instruction {
 			}
 			if (l==1){
 				//un seul argument addition sur p pa default
-<<<<<<< HEAD
-				if (isNumeric(arguments[0])){
-					robot.setP(robot.getP() - 	Integer.valueOf(arguments[1]));
-=======
-				if (Character.isNumeric(instru.arguments[0])){
+				if (isNumeric(instru.arguments[0])){
 					robot.setP(robot.getP() - 	Integer.valueOf(instru.arguments[1]));
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
@@ -450,15 +414,9 @@ public class Instruction {
 			robot.changeStatus();
     	}
 		else{
-<<<<<<< HEAD
 			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers();
-			if (link.contains(arguments[0])){
-				switch (Integer.valueOf(arguments[0])){
-=======
-			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers;
 			if (link.contains(instru.arguments[0])){
-				switch (instru.arguments[0]){
->>>>>>> aac11cf16a9a27564878af4d4d1761d35061b4b2
+				switch (Integer.valueOf(instru.arguments[0])){
 					case (1):
 						//deplacement vers le haut
 						robot.setY(robot.getY()+1);

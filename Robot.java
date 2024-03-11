@@ -55,6 +55,10 @@ public class Robot {
         return instructions;
     }
 
+    public boolean getStatus(){
+        return status;
+    }
+
     public void setX(int x){
         this.x = x;
     }

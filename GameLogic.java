@@ -16,7 +16,7 @@ public class GameLogic {
 			this.map = map;
 		}
 		
-		public void parsing(String instructions, Robot robot) {
+		public static void parsing(String instructions, Robot robot) {
 			//decoupe chaque bloc d'instruction en lignes
 			String[] instructionArray = instructions.split("\n");
 		
@@ -41,7 +41,7 @@ public class GameLogic {
 			displayPosition();
 		}
 	}
-		public void execution(Robot robot1, Robot robot2){
+		public static void execution(Robot robot1, Robot robot2, Map map){
 			ListIterator<Instruction> list1 = robot1.getInstruction().listIterator();
 			ListIterator<Instruction> list2 = robot2.getInstruction().listIterator();
 			while(list1.hasNext()&&list2.hasNext()){
@@ -68,15 +68,24 @@ public class GameLogic {
 			}
 		}
 
-		int randomGen(int borneInf, int borneSup){
+		public static int randomGen(int borneInf, int borneSup){
 			Random random = new Random();
  			int nb;
  			nb = borneInf+random.nextInt(borneSup-borneInf);
  			return nb;
 		}
 
-		private void displayPosition() {
+		private static void displayPosition(Robot robot) {
 			//permet d'afficher la position actuelle du robot
 			System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");
 		}
+
+		public static boolean winCondition(Robot robot1, Robot robot2, Map map){
+			if(robot1.getX()== map.getX1() && robot1.getY() == map.getY1() && robot2.getX() == map.getX2() && robot2.getY() == map.getY2()){
+				return true;
+			}
+			return false;
+		}
+	
+
 }
