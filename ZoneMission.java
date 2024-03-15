@@ -1,17 +1,13 @@
 package exapunks;
-
-
 import java.awt.*;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
-import javax.swing.text.Style;
-import javax.swing.text.StyleConstants;
 
 public class ZoneMission extends JPanel{
     JTextPane zoneMission = new JTextPane();
     Font police = getFont();
+    
     public ZoneMission (){
         super(new BorderLayout());
         
@@ -25,16 +21,15 @@ public class ZoneMission extends JPanel{
         zoneMission.setBackground(new Color(33, 37, 36));
         zoneMission.setForeground(new Color(157, 160, 190));
 
-         // Ajout de contenu avec mise en forme
-         //StyledDocument doc = zoneDeTexte.getStyledDocument();
 
-         Font police = getFont();
+        Font police = getFont();
+        zoneMission.setFont(police.deriveFont(20.0f));
 
-         Style style = zoneMission.addStyle("StyleName", null);
-         StyleConstants.setBold(style, true);
-         zoneMission.setFont(police.deriveFont(20.0f));
+        //Mission à accomplir
         zoneMission.setText("Mission:\n");
-               
+        zoneMission.setText("Faite en sorte que les robots intervertissent\nleurs positions initiales:\n\n-EXA1 doit prendre la place de EXA2\n-EXA2 doit prendre la place de EXA1.");
+
+        
         setOpaque(false);
         // Désactiver l'édition du texte
         zoneMission.setEditable(false);   

@@ -1,6 +1,4 @@
 package exapunks;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Map {
     public Terrain[][] terrains;
@@ -20,6 +18,9 @@ public class Map {
                 terrains[i][j] = new Terrain(false); // Terrain vide par défaut
             }
         }
+        terrains[x1][y1].setEstObstacle(true);
+        terrains[x2][y2].setEstObstacle(true);
+
     }
 
     // Méthode pour charger un niveau avec des obstacles et un objectif
