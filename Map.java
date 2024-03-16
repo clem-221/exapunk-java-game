@@ -5,17 +5,17 @@ public class Map {
     
     
     //position initiale des deux robots
-    public int x1;
-    public int y1;
-    public int x2 = 2;
-    public int y2 = 2;
+    public int x1 = 0;
+    public int y1 = 0;
+    public int x2 = 3;
+    public int y2 = 1;
 
     public Map(int largeur, int hauteur) {
         terrains = new Terrain[hauteur][largeur];
         // Initialisation du niveau avec des terrains vides par défaut
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                terrains[i][j] = new Terrain(false); // Terrain vide par défaut
+                terrains[i][j] = new Terrain(false,i,j); // Terrain vide par défaut
             }
         }
         terrains[x1][y1].setEstObstacle(true);
@@ -27,9 +27,6 @@ public class Map {
     public void chargerNiveau() {
         // Exemple de génération ou de chargement de niveau
         // Ici, on définit simplement quelques terrains de manière arbitraire
-        terrains[1][1] = new Terrain(true);
-        terrains[2][2] = new Terrain(true);
-        terrains[3][3] = new Terrain(false);
     }
 
     public int getX1(){

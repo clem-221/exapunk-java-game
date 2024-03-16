@@ -38,7 +38,6 @@ public class GameLogic {
 				System.out.println("Erreur : Type d'instrcution incorrect : " + parts[0]);
 			}
 			
-			displayPosition();
 		}
 	}
 		public static void execution(Robot robot1, Robot robot2, Map map){
@@ -81,7 +80,7 @@ public class GameLogic {
 		}
 
 		public static boolean winCondition(Robot robot1, Robot robot2, Map map){
-			if(robot1.getX()== map.getX1() && robot1.getY() == map.getY1() && robot2.getX() == map.getX2() && robot2.getY() == map.getY2()){
+			if(robot1.getX()== map.getX2() && robot1.getY() == map.getY2() && robot2.getX() == map.getX1() && robot2.getY() == map.getY1()){
 				return true;
 			}
 			return false;

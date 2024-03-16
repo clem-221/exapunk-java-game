@@ -9,11 +9,16 @@ import javax.swing.JPanel;
 public class Zone_de_jeu extends JPanel{
     ExapunkRobot exa = new ExapunkRobot();
     MusiqueDeFond musiqueZoneDeJeu = new MusiqueDeFond();
-    int[][] matrixJeu = new int[][]{{1,0,0,0,0}, {0,2,0,0,0}, {0,0,0,0,0}, {0,0,0,0,0}, {0,0,0,0,0}};
+    Map map;
+    int[][] matrixJeu ;
     
-    public Zone_de_jeu(){
+    public Zone_de_jeu(Map map){
         super(new GridLayout());
         setBackground(new Color(44, 68, 54));
+        this.map = map;
+        matrixJeu = new int[5][5];
+        matrixJeu[map.getX1()][map.getY1()] = 1;
+        matrixJeu[map.getX2()][map.getY2()] = 2;
     }
 
     /*
@@ -48,7 +53,7 @@ public class Zone_de_jeu extends JPanel{
          * Matrice pour afficher les robots EXA dans la zone de jeu
          */
 
-        g.setColor(Color.lightGray);
+        g.setColor(Color.PINK);
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 5; j++){
                 if(matrixJeu[i][j] >0){
