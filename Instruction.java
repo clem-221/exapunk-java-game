@@ -51,7 +51,6 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 2){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
 		}
 		else{
 			if (isNumeric(instru.arguments[1])){
@@ -74,13 +73,13 @@ public class Instruction {
 					
 					default:
 						System.out.println("COPY: wrong label name");
-						robot.changeStatus();
+						
 						break;
 				}
 			}
 			else{
 				System.out.println("COPY: wrong argument type");
-				robot.changeStatus();
+				
 			}
 		}
     } 
@@ -88,7 +87,6 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 3 || l!= 1){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
         }
 		else{
 			if(l==3){
@@ -106,7 +104,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+							
 							break;
 						
 						case ("p"):
@@ -119,7 +117,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 						
 						case ("T"):
@@ -132,7 +130,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+							
 							break;
 							
 						case ("t"):
@@ -145,17 +143,17 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+							
 							break;
 						
 						default:
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+							
 							break;
 					}
 				}else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+					
 				}
 			}
 			if (l==1){
@@ -165,7 +163,7 @@ public class Instruction {
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+					
 				}
 			}	
 		}
@@ -174,7 +172,7 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 3 || l!= 1){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
+			
         }
 		else{
 			if(l==3){
@@ -192,7 +190,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+							
 							break;
 						
 						case ("p"):
@@ -205,7 +203,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 						
 						case ("T"):
@@ -218,7 +216,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 							
 						case ("t"):
@@ -231,17 +229,17 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 						
 						default:
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 					}
 				}else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+				
 				}
 			}
 			if (l==1){
@@ -251,7 +249,7 @@ public class Instruction {
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+				    System.out.println("COPY: wrong argument type");
 				}
 			}	
 		}
@@ -260,7 +258,7 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 3 || l!= 1){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
+		
         }
 		else{
 			if(l==3){
@@ -278,7 +276,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 						
 						case ("p"):
@@ -291,7 +289,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 						
 						case ("T"):
@@ -304,7 +302,7 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 							
 						case ("t"):
@@ -317,17 +315,17 @@ public class Instruction {
 								break;
 							}
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+					
 							break;
 						
 						default:
 							System.out.println("COPY: wrong label name");
-							robot.changeStatus();
+						
 							break;
 					}
 				}else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+				
 				}
 			}
 			if (l==1){
@@ -337,7 +335,7 @@ public class Instruction {
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
-					robot.changeStatus();
+				
 				}
 			}	
 		}
@@ -347,7 +345,7 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 3){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
+		
 		}
 		switch (instru.arguments[1]){
 			case "=":
@@ -411,7 +409,7 @@ public class Instruction {
 		int l = instru.arguments.length;
 		if (l != 1){
 			System.out.println("COPY: wrong arguments number");
-			robot.changeStatus();
+		
     	}
 		else{
 			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers();
@@ -447,7 +445,7 @@ public class Instruction {
 					
 					default:
 						System.out.println("Link: wrong link number");
-						robot.changeStatus();
+			
 						break;
 				}
 			}

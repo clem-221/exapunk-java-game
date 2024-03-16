@@ -188,7 +188,7 @@ public class Zone_boutons extends JPanel {
                     try {
                         instr1 = br1.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
+                        
                         e1.printStackTrace();
                         return;
                     }
@@ -219,8 +219,9 @@ public class Zone_boutons extends JPanel {
             }
             currentFile1.delete();
             currentFile2.delete();
-            zoneAction.clearInstruction();
             deplacement();
+            zoneAction.clearInstruction();
+            zoneAction.clearInstruction();
         });
 
         step.addActionListener(e->{

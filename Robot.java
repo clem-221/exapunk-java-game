@@ -90,6 +90,7 @@ public class Robot {
     public void clearInstruction(){
         while(!instructions.isEmpty()){
             instructions.clear();
+            instructions.clear();
         }
     }
 }
