@@ -205,30 +205,12 @@ public class Zone_boutons extends JPanel {
                 }
                 String str1 = build1.toString();
                 String str2 = build2.toString();
-                try {
-                    is1.close();
-                } catch (IOException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                }
-                try {
-                    is2.close();
-                } catch (IOException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                }
-                try {
-                    br1.close();
-                } catch (IOException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                }
-                try {
-                    br2.close();
-                } catch (IOException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                }
+                is1.close();
+                is2.close();
+                isr1.close();
+                isr2.close();
+                br1.close();
+                br2.close();
                 build1.delete(0, build1.length());
                 build2.delete(0, build2.length());
                 GameLogic.parsing(str1,zoneAction.robot1);
@@ -237,6 +219,7 @@ public class Zone_boutons extends JPanel {
             }
             currentFile1.delete();
             currentFile2.delete();
+            zoneAction.clearInstruction();
             deplacement();
         });
 
