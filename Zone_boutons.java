@@ -205,10 +205,18 @@ public class Zone_boutons extends JPanel {
                 }
                 String str1 = build1.toString();
                 String str2 = build2.toString();
+                is1.close();
+                is2.close();
+                br1.close();
+                br2.close();
+                build1.delete(0, build1.length());
+                build2.delete(0, build2.length());
                 GameLogic.parsing(str1,zoneAction.robot1);
                 GameLogic.parsing(str2,zoneAction.robot2);
                 GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
             }
+            currentFile1.delete();
+            currentFile2.delete();
             deplacement();
         });
 
