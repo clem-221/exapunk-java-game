@@ -51,7 +51,7 @@ public class Robot {
         return test;
     }
 
-    public ArrayList getInstruction(){
+    public ArrayList<Instruction> getInstruction(){
         return instructions;
     }
 

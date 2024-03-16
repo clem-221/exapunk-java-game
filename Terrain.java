@@ -6,13 +6,77 @@ public class Terrain {
     private boolean estObstacle;
     private ArrayList<Integer> entiers;
 
-    public Terrain(boolean estObstacle) {
+    public Terrain(boolean estObstacle,int x,int y) {
         this.estObstacle = estObstacle;
         this.entiers = new ArrayList<>();
-        for (int i = 0; i <= 3; i++) {
-            entiers.add(i);
-        }
+        for (int i = 1; i <= 4; i++) {
+            if(y==0){
+                switch(x){
+                    case 0:
+                        if (i==2 || i==3)
+                            entiers.add(i);
+                        break;
+                    case 4:
+                        if (i==3 || i==4)
+                            entiers.add(i);
+                        break;
+                    default:
+                        if (i==2 || i==3 || i==4)
+                            entiers.add(i);
+                        break;        
+                }
+            }
+            if (x==0){
+                switch(y){
+                    case 4:
+                        if(i==1||i==2)
+                            entiers.add(i);
+                        break;
+                    case 0:
+                        if (i==2 || i==3)
+                            entiers.add(i);
+                        break;
+                    default:
+                        if (i==1||i==2||i==3)
+                            entiers.add(i);
+                        break;
+                }
+            }
+            if(y==4){
+                switch(x){
+                    case 4:
+                        if(i==1||i==4)
+                            entiers.add(i);
+                        break;
+                    case 0:
+                        if(i==1||i==2)
+                            entiers.add(i);
+                        break;    
+                    default:
+                        if(i==1||i==2||i==4)
+                            entiers.add(i);
+                        break;
+                }
+            }
+            if(x==4){
+                switch(y){
+                    case 0:
+                        if (i==3 || i==4)
+                            entiers.add(i);
+                        break;
+                    case 4:
+                        if(i==1||i==4)
+                            entiers.add(i);
+                        break;
+                    default:
+                        if(i==1||i==3||i==4)
+                            entiers.add(i);
+                        break;
+                        
+                }
+            }
     }
+}
 
     public boolean isEstObstacle() {
         return estObstacle;

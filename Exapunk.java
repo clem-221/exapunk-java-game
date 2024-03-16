@@ -4,11 +4,12 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.GridLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JOptionPane;
 
 
 public class Exapunk extends JFrame {
@@ -21,7 +22,7 @@ public class Exapunk extends JFrame {
     Editeur_de_texte exa_2 = new Editeur_de_texte("EXA 2");
     Zone_boutons zoneBoutons = new Zone_boutons(this) ;
     ZoneMission mission = new ZoneMission();
-    Zone_de_jeu terrain = new Zone_de_jeu();
+    Zone_de_jeu terrain;
 
 
     public Exapunk(Robot robot1, Robot robot2, Map map){
@@ -29,6 +30,7 @@ public class Exapunk extends JFrame {
         this.robot1 = robot1;
         this.robot2 = robot2;
         this.map = map;
+        terrain = new Zone_de_jeu(map);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(2000,1100);
         Container cf = getContentPane();
@@ -48,7 +50,7 @@ public class Exapunk extends JFrame {
         cf.add("West",scrollPane);
 
         /*Modification de la zone d'exécution du jeu */
-        zoneExecution.setOpaque(true);
+        zoneExecution.setOpaque(true); 
         zoneExecution.setBackground(new Color(82, 104, 101)); // Définir la couleur RVB (82, 104, 101) comme couleur de fond    
         zoneExecution.add("Center", terrain);
         zoneExecution.add("South", zoneBoutons);
@@ -71,15 +73,5 @@ public class Exapunk extends JFrame {
     // Méthode pour afficher un message à l'utilisateur sous forme de boîte de dialogue
     public void afficherMessage(String message) {
         JOptionPane.showMessageDialog(null, message);
-    }
-
-    public static void main(String[] args) {
-        Exapunk game = new Exapunk();
-        // Simulation : vérifier si la mission est accomplie
-        if (game.isMissionAccomplished()) {
-            game.afficherMessage("Mission accomplie!");
-        } else {
-            game.afficherMessage("Echec de la mission!");
-        }
     }
 }

@@ -1,12 +1,30 @@
 package exapunks;
-import java.io.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 
 //import java.awt.event.KeyListener;
-import javax.swing.*;
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.BorderFactory;
+import javax.swing.InputMap;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
 
 public class Zone_boutons extends JPanel {
     JButton step = new JButton("STEP");
@@ -191,8 +209,7 @@ public class Zone_boutons extends JPanel {
                 GameLogic.parsing(str2,zoneAction.robot2);
                 GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
             }
-            
-            repaint();
+            deplacement();
         });
 
         step.addActionListener(e->{
@@ -257,26 +274,26 @@ public class Zone_boutons extends JPanel {
         }
     }
 
-    public void exempleDeplacement(){
+    public void deplacement(){
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 5; j++){
-                if(zoneAction.terrain.matrixJeu[i][j] == 1 && j<4){
-                    zoneAction.terrain.matrixJeu[i][j] = 0;
-                    if(j<4){
-                        zoneAction.terrain.matrixJeu[i][j+1] = 1;
-                        j++;
-                    }
+                if(!zoneAction.map.terrains[i][j].isEstObstacle()){
+                    zoneAction.terrain.matrixJeu[j][i] = 0;
+
                 }
-                if(zoneAction.terrain.matrixJeu[i][j] == 2 && j<4){
-                    zoneAction.terrain.matrixJeu[i][j] = 0;
-                    if(j<4){
-                        zoneAction.terrain.matrixJeu[i][j+1] = 2;
-                        j++;
+                if(zoneAction.map.terrains[i][j].isEstObstacle()){
+                    if(zoneAction.robot1.getX() == i && zoneAction.robot1.getY()==j){
+                        zoneAction.terrain.matrixJeu[j][i] = 1;
+                    }else{
+                        zoneAction.terrain.matrixJeu[i][j] = 2;
                     }
                 }
             }
         }
         zoneAction.terrain.afficherMatriceJeu();
+        System.out.println("\n \n");
+        System.out.println("x1= "+zoneAction.robot1.getX()+"  y1= "+zoneAction.robot1.getY()+"\n");
+        System.out.println("x2= "+zoneAction.robot2.getX()+"  y2= "+zoneAction.robot2.getY()+"\n");
         zoneAction.terrain.repaint();
     }
 }

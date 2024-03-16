@@ -415,12 +415,12 @@ public class Instruction {
     	}
 		else{
 			ArrayList<Integer> link = map.terrains[robot.getX()][robot.getY()].getEntiers();
-			if (link.contains(instru.arguments[0])){
+			if (link.contains(Integer.valueOf(instru.arguments[0]))){
 				switch (Integer.valueOf(instru.arguments[0])){
 					case (1):
 						//deplacement vers le haut
-						robot.setY(robot.getY()+1);
-						map.terrains[robot.getX()][robot.getY()-1].setEstObstacle(false);
+						robot.setY(robot.getY()-1);
+						map.terrains[robot.getX()][robot.getY()+1].setEstObstacle(false);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
@@ -433,8 +433,8 @@ public class Instruction {
 					
 					case (3):
 						//deplacement vers le bas
-						robot.setY(robot.getY()-1);
-						map.terrains[robot.getX()][robot.getY()+1].setEstObstacle(false);
+						robot.setY(robot.getY()+1);
+						map.terrains[robot.getX()][robot.getY()-1].setEstObstacle(false);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
 						break;
 					
