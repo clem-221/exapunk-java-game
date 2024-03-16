@@ -249,7 +249,6 @@ public class Instruction {
 				}
 				else{
 					System.out.println("COPY: wrong argument type");
-				    System.out.println("COPY: wrong argument type");
 				}
 			}	
 		}
