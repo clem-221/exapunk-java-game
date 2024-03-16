@@ -1,5 +1,5 @@
 package exapunks;
-
+ 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
@@ -12,6 +12,9 @@ import javax.swing.JOptionPane;
 
 
 public class Exapunk extends JFrame {
+    public Robot robot1;
+    public Robot robot2;
+    public Map map;
     JPanel zoneExecution = new JPanel(new BorderLayout());
     JPanel zoneEdition = new JPanel(new GridLayout(10,1, 0, 20));
     Editeur_de_texte exa_1 = new Editeur_de_texte("EXA 1");
@@ -20,8 +23,12 @@ public class Exapunk extends JFrame {
     ZoneMission mission = new ZoneMission();
     Zone_de_jeu terrain = new Zone_de_jeu();
 
-    public Exapunk(){
+
+    public Exapunk(Robot robot1, Robot robot2, Map map){
         super( "Exapunk");
+        this.robot1 = robot1;
+        this.robot2 = robot2;
+        this.map = map;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(2000,1100);
         Container cf = getContentPane();

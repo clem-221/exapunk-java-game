@@ -3,8 +3,17 @@ import java.util.Scanner;
 
 public class Main {
   public static void main(String[] args) {
-		    RobotMemoryModel memoryModel = new RobotMemoryModel();
-		    /*crée deux instances de la classe Robot avec des coordonnes initiales */
+
+	Exapunks jeu = new Exapunks();
+	Robot bot1 = new Robot();
+	Robot bot2 = new Robot();
+	while(!GameLogic.winCondition(bot1, bot2, jeu.map)){
+		//jeu.afficherMessage("Echec de la mission\nVeuillez réessayer!");
+		
+	}
+	jeu.afficherMessage("Mission accomplie");
+		   /* //RobotMemoryModel memoryModel = new RobotMemoryModel();
+		    /*crée deux instances de la classe Robot avec des coordonnes initiales 
 		    Robot robot1 = new Robot(0, 0, null,0);
 		    Robot robot2 = new Robot(0, 0, null,0); 
 		   
@@ -44,7 +53,7 @@ public class Main {
 		
 		//ferme les scanners 
 		scanner1.close();
-		scanner2.close();
+		scanner2.close();*/
 	}
 }
 		
