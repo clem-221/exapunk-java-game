@@ -5,7 +5,7 @@ import javax.sound.sampled.*;
 public class MusiqueDeFond{
     
     // Chemin vers le fichier audio
-    private static final String AUDIO_FILE_PATH = "Let_s-Hacking.wav";
+    private static final String AUDIO_FILE_PATH = "exapunks/Let_s-Hacking.wav";
     
     // Constructeur
     public MusiqueDeFond() {        

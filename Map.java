@@ -7,8 +7,8 @@ public class Map {
     //position initiale des deux robots
     public int x1;
     public int y1;
-    public int x2;
-    public int y2;
+    public int x2 = 2;
+    public int y2 = 2;
 
     public Map(int largeur, int hauteur) {
         terrains = new Terrain[hauteur][largeur];

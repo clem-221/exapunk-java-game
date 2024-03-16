@@ -4,10 +4,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader; 
-import java.io.IOException;
 
 //import java.awt.event.KeyListener;
 import javax.swing.*;
@@ -131,31 +127,72 @@ public class Zone_boutons extends JPanel {
             currentFile1 = SauvegarderTexteAssembleur.saveToFile("Exa1",zoneAction.exa_1.getZoneDeTexte());
             currentFile2 = SauvegarderTexteAssembleur.saveToFile("Exa2",zoneAction.exa_2.getZoneDeTexte());
             if (currentFile1 != null && currentFile2 != null)  {
-                InputStream is1 = new FileInputStream("Exa1");
-                InputStream is2 = new FileInputStream("Exa2");
+                InputStream is1;
+                try {
+                    is1 = new FileInputStream("Exa1");
+                } catch (FileNotFoundException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                    return;
+                }
+                InputStream is2;
+                try {
+                    is2 = new FileInputStream("Exa2");
+                } catch (FileNotFoundException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                    return;
+                }
                 InputStreamReader isr1 = new InputStreamReader(is1);
                 InputStreamReader isr2 = new InputStreamReader(is2);
                 BufferedReader br1 = new BufferedReader(isr1);
                 BufferedReader br2 = new BufferedReader(isr2);
-                String instru1 = br1.readLine();
-                String instru2 = br2.readLine();
+                String instr1;
+                try {
+                    instr1 = br1.readLine();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                    return;
+                }
+                String instru2;
+                try {
+                    instru2 = br2.readLine();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                    return;
+                }
                 StringBuilder build1 = new StringBuilder();
                 StringBuilder build2 = new StringBuilder();
-                while (instru1 != null) {
-                    build1.append(instru1).append("\n");
-                    instru1 = br1.readLine();
+                while (instr1 != null) {
+                    build1.append(instr1).append("\n");
+                    try {
+                        instr1 = br1.readLine();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
                 }
                 while (instru2!= null) {
                     build2.append(instru2).append("\n");
-                    instru2 = br2.readLine();
+                    try {
+                        instru2 = br2.readLine();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
                 }
                 String str1 = build1.toString();
                 String str2 = build2.toString();
-                GameLogic.parsing(instru1,zoneAction.robot1);
-                GameLogic.parsing(instru2,zoneAction.robot2);
+                GameLogic.parsing(str1,zoneAction.robot1);
+                GameLogic.parsing(str2,zoneAction.robot2);
                 GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
             }
-            System.out.println();
+            
+            repaint();
         });
 
         step.addActionListener(e->{
