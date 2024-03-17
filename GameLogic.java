@@ -1,7 +1,6 @@
 package exapunks;
 import java.util.ListIterator;
 import java.util.Random;
-import exapunks.*;
 
 
 
@@ -103,12 +102,7 @@ public class GameLogic {
  			nb = borneInf+random.nextInt(borneSup-borneInf);
  			return nb;
 		}
-
-		private static void displayPosition(Robot robot) {
-			//permet d'afficher la position actuelle du robot
-			System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");
-		}
-
+		
 		public static boolean winCondition(Robot robot1, Robot robot2, Map map){
 			if(robot1.getX()== map.getX2() && robot1.getY() == map.getY2() && robot2.getX() == map.getX1() && robot2.getY() == map.getY1()){
 				return true;

@@ -149,7 +149,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     is1 = new FileInputStream("Exa1");
                 } catch (FileNotFoundException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -157,19 +156,21 @@ public class Zone_boutons extends JPanel {
                 try {
                     is2 = new FileInputStream("Exa2");
                 } catch (FileNotFoundException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
                 InputStreamReader isr1 = new InputStreamReader(is1);
                 InputStreamReader isr2 = new InputStreamReader(is2);
+
+                @SuppressWarnings("resource")
                 BufferedReader br1 = new BufferedReader(isr1);
+
+                @SuppressWarnings("resource")
                 BufferedReader br2 = new BufferedReader(isr2);
                 String instr1;
                 try {
                     instr1 = br1.readLine();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -177,7 +178,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     instru2 = br2.readLine();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -197,7 +197,6 @@ public class Zone_boutons extends JPanel {
                     try {
                         instru2 = br2.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
@@ -207,37 +206,31 @@ public class Zone_boutons extends JPanel {
                 try {
                     is1.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     is2.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     isr1.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     isr2.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     br1.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     br2.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 build1.delete(0, build1.length());
@@ -268,7 +261,6 @@ public class Zone_boutons extends JPanel {
                     try {
                         is1 = new FileInputStream("Exa1");
                     } catch (FileNotFoundException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
@@ -276,19 +268,19 @@ public class Zone_boutons extends JPanel {
                     try {
                         is2 = new FileInputStream("Exa2");
                     } catch (FileNotFoundException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
                     InputStreamReader isr1 = new InputStreamReader(is1);
                     InputStreamReader isr2 = new InputStreamReader(is2);
+                    @SuppressWarnings("resource")
                     BufferedReader br1 = new BufferedReader(isr1);
+                    @SuppressWarnings("resource")
                     BufferedReader br2 = new BufferedReader(isr2);
                     String instr1;
                     try {
                         instr1 = br1.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
@@ -296,7 +288,6 @@ public class Zone_boutons extends JPanel {
                     try {
                         instru2 = br2.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
@@ -316,7 +307,6 @@ public class Zone_boutons extends JPanel {
                         try {
                             instru2 = br2.readLine();
                         } catch (IOException e1) {
-                            // TODO Auto-generated catch block
                             e1.printStackTrace();
                             return;
                         }
@@ -326,37 +316,31 @@ public class Zone_boutons extends JPanel {
                     try {
                         is1.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     try {
                         is2.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     try {
                         isr1.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     try {
                         isr2.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     try {
                         br1.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     try {
                         br2.close();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     build1.delete(0, build1.length());
