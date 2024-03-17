@@ -149,7 +149,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     is1 = new FileInputStream("Exa1");
                 } catch (FileNotFoundException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -157,7 +156,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     is2 = new FileInputStream("Exa2");
                 } catch (FileNotFoundException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -171,7 +169,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     instr1 = br1.readLine();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -179,7 +176,6 @@ public class Zone_boutons extends JPanel {
                 try {
                     instru2 = br2.readLine();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -190,7 +186,7 @@ public class Zone_boutons extends JPanel {
                     try {
                         instr1 = br1.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
+                        
                         e1.printStackTrace();
                         return;
                     }
@@ -200,7 +196,6 @@ public class Zone_boutons extends JPanel {
                     try {
                         instru2 = br2.readLine();
                     } catch (IOException e1) {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
@@ -210,25 +205,31 @@ public class Zone_boutons extends JPanel {
                 try {
                     is1.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     is2.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    isr1.close();
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                }
+                try {
+                    isr2.close();
+                } catch (IOException e1) {
                     e1.printStackTrace();
                 }
                 try {
                     br1.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 try {
                     br2.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 build1.delete(0, build1.length());
@@ -239,6 +240,8 @@ public class Zone_boutons extends JPanel {
             }
 
             deplacement();
+            zoneAction.robot1.clearInstruction();
+            zoneAction.robot2.clearInstruction();
         });
 
         step.addActionListener(e->{
@@ -306,10 +309,7 @@ public class Zone_boutons extends JPanel {
     }
 
     public void deplacement(){
-        zoneAction.terrain.afficherMatriceJeu();
-        System.out.println("\n \n");
-        System.out.println("x1= "+zoneAction.robot1.getX()+"  y1= "+zoneAction.robot1.getY()+"\n");
-        System.out.println("x2= "+zoneAction.robot2.getX()+"  y2= "+zoneAction.robot2.getY()+"\n");
+                
             // Mettre à jour la position du robot 1 dans la carte
         zoneAction.map.setX1(zoneAction.robot1.getX());
         zoneAction.map.setY1(zoneAction.robot1.getY());
