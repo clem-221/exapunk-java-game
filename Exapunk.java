@@ -24,6 +24,7 @@ public class Exapunk extends JFrame {
     Zone_boutons zoneBoutons = new Zone_boutons(this) ;
     ZoneMission mission = new ZoneMission();
     Zone_de_jeu terrain;
+    boolean oneEditorIsEmpty = true;
 
 
     public Exapunk(Robot robot1, Robot robot2, Map map){
@@ -36,6 +37,9 @@ public class Exapunk extends JFrame {
         setSize(2000,1100);
         Container cf = getContentPane();
         
+        if(exa_1.getZoneDeTexte().getText() != null && exa_2.getZoneDeTexte().getText() != null){
+            oneEditorIsEmpty = false; 
+        }
         /*Modification de la zone d'édition */
         zoneEdition.setOpaque(true); // Rend la zone d'édition opaque
         zoneEdition.setBackground(new Color(82, 104, 101)); // Définir la couleur RVB (82, 104, 101) comme couleur de fond 

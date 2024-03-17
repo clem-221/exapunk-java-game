@@ -12,7 +12,7 @@ public class Instruction {
         this.arguments = arguments;
     }
 	
-    public static void executeInstruction(Robot robot, Instruction instru, Map map) {
+    public static void executeInstruction(Robot robot, Instruction instru, Map map, boolean oneEditorIsEmpty) {
         if (robot.getStatus()){
 			switch (instru.action) {
 				case "COPY":
@@ -34,7 +34,7 @@ public class Instruction {
         			executerFJump(robot, instru);
         			break;
         		case "LINK":
-        			executerLink(robot, instru, map);
+        			executerLink(robot, instru, map, oneEditorIsEmpty);
         			break;
 				case "TJUMP":
 					executerTJump(robot, instru);
@@ -403,7 +403,7 @@ public class Instruction {
 		
 	}
 
-    private static void executerLink(Robot robot, Instruction instru, Map map){
+    private static void executerLink(Robot robot, Instruction instru, Map map, boolean oneEditorIsEmpty){
 		int l = instru.arguments.length;
 		if (l != 1){
 			System.out.println("COPY: wrong arguments number");
@@ -422,7 +422,7 @@ public class Instruction {
 						 */
 
 						//
-						if(robot.getX() - 1 == -1 || map.terrains[robot.getX() - 1][robot.getY()].EstObstacle()){
+						if(robot.getX() - 1 == -1 || (map.terrains[robot.getX() - 1][robot.getY()].EstObstacle() && oneEditorIsEmpty)){
 							System.err.println("Vous êtes à la limite du terrain.");
 							return;
 						}
@@ -435,7 +435,7 @@ public class Instruction {
 					
 					case (2):
 						//deplacement vers le droite
-						if(robot.getY() + 1 == 5 || map.terrains[robot.getX()][robot.getY() + 1].EstObstacle()){
+						if(robot.getY() + 1 == 5 || (map.terrains[robot.getX()][robot.getY() + 1].EstObstacle() && oneEditorIsEmpty)){
 							System.err.println("Vous êtes à la limite du terrain.");
 							return;
 						}
@@ -449,7 +449,7 @@ public class Instruction {
 					
 					case (3):
 						//deplacement vers le bas
-						if(robot.getX() + 1 == 5 || map.terrains[robot.getX() + 1][robot.getY()].EstObstacle()){
+						if(robot.getX() + 1 == 5 || (map.terrains[robot.getX() + 1][robot.getY()].EstObstacle() && oneEditorIsEmpty)){
 							System.err.println("Vous êtes à la limite du terrain.");
 							return;
 						}
@@ -463,7 +463,7 @@ public class Instruction {
 					
 					case (4):
 						//deplacement vers la gauche
-						if(robot.getY() - 1 == -1 || map.terrains[robot.getX()][robot.getY() - 1].EstObstacle()){
+						if(robot.getY() - 1 == -1 || (map.terrains[robot.getX()][robot.getY() - 1].EstObstacle() && oneEditorIsEmpty)){
 							System.err.println("Vous êtes à la limite du terrain.");
 							return;
 						}

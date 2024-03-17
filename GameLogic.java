@@ -36,34 +36,34 @@ public class GameLogic {
 				//Instruction.execute(parts, robot);
 			} 
 			else {
-				System.out.println("Erreur : Type d'instrcution incorrect : " + parts[0]);
+				System.out.println("Erreur : Type d'instruction incorrect : " + parts[0]);
 			}
 			
 		}
 	}
-		public static void execution(Robot robot1, Robot robot2, Map map){
+		public static void execution(Robot robot1, Robot robot2, Map map, boolean oneEditorIsEmpty){
 			ListIterator<Instruction> list1 = robot1.getInstruction().listIterator();
 			ListIterator<Instruction> list2 = robot2.getInstruction().listIterator();
 			while(list1.hasNext()&&list2.hasNext()){
 				int rand1 = randomGen(1, 100);
 				int rand2 = randomGen(1, 100);
 				if(rand1<=rand2){
-					Instruction.executeInstruction(robot2, list2.next(), map);
-					Instruction.executeInstruction(robot1, list1.next(), map);
+					Instruction.executeInstruction(robot2, list2.next(), map, oneEditorIsEmpty);
+					Instruction.executeInstruction(robot1, list1.next(), map, oneEditorIsEmpty);
 				}
 				else{
-					Instruction.executeInstruction(robot1, list1.next(), map);
-					Instruction.executeInstruction(robot2, list2.next(), map);
+					Instruction.executeInstruction(robot1, list1.next(), map, oneEditorIsEmpty);
+					Instruction.executeInstruction(robot2, list2.next(), map, oneEditorIsEmpty);
 				}
 			}
 			if (!(list1.hasNext())) {
 				while (list2.hasNext()){
-					Instruction.executeInstruction(robot2, list2.next(), map);
+					Instruction.executeInstruction(robot2, list2.next(), map, oneEditorIsEmpty);
 				}
 			}
 			if (!(list2.hasNext())) {
 				while (list1.hasNext()){
-					Instruction.executeInstruction(robot1, list1.next(), map);
+					Instruction.executeInstruction(robot1, list1.next(), map, oneEditorIsEmpty);
 				}
 			}
 		}

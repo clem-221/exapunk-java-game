@@ -238,7 +238,10 @@ public class Zone_boutons extends JPanel {
                 build2.delete(0, build2.length());
                 GameLogic.parsing(str1,zoneAction.robot1);
                 GameLogic.parsing(str2,zoneAction.robot2);
-                GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
+                if (zoneAction.exa_1.getZoneDeTexte().getText() == null || zoneAction.exa_2.getZoneDeTexte().getText() == null){
+                    zoneAction.oneEditorIsEmpty = true;
+                }
+                GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map, zoneAction.oneEditorIsEmpty);
             }
 
             deplacement();

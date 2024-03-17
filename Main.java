@@ -8,7 +8,6 @@ public class Main {
 	Robot bot2 = new Robot(map.getX2(),map.getY2(),null,0);
 	Exapunk jeu = new Exapunk(bot1, bot2, map);
 	while(!GameLogic.winCondition(bot1, bot2, jeu.map)){
-		//jeu.afficherMessage("Echec de la mission\nVeuillez réessayer!");
 		
 	}
 	jeu.afficherMessage("Mission accomplie");
