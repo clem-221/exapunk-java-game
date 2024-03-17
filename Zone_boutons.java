@@ -204,12 +204,42 @@ public class Zone_boutons extends JPanel {
                 }
                 String str1 = build1.toString();
                 String str2 = build2.toString();
-                is1.close();
-                is2.close();
-                isr1.close();
-                isr2.close();
-                br1.close();
-                br2.close();
+                try {
+                    is1.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    is2.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    isr1.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    isr2.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    br1.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+                try {
+                    br2.close();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
                 build1.delete(0, build1.length());
                 build2.delete(0, build2.length());
                 GameLogic.parsing(str1,zoneAction.robot1);
@@ -293,19 +323,54 @@ public class Zone_boutons extends JPanel {
                     }
                     String str1 = build1.toString();
                     String str2 = build2.toString();
-                    is1.close();
-                    is2.close();
-                    isr1.close();
-                    isr2.close();
-                    br1.close();
-                    br2.close();
+                    try {
+                        is1.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
+                    try {
+                        is2.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
+                    try {
+                        isr1.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
+                    try {
+                        isr2.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
+                    try {
+                        br1.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
+                    try {
+                        br2.close();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                    }
                     build1.delete(0, build1.length());
                     build2.delete(0, build2.length());
                     GameLogic.parsing(str1,zoneAction.robot1);
                     GameLogic.parsing(str2,zoneAction.robot2);
                 }
             }
-            GameLogic.executerUneInstruction(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
+            if (zoneAction.exa_1.getZoneDeTexte().getText() == null || zoneAction.exa_2.getZoneDeTexte().getText() == null){
+                zoneAction.oneEditorIsEmpty = true;
+            }
+
+            GameLogic.executerUneInstruction(zoneAction.robot1, zoneAction.robot2, zoneAction.map, zoneAction.oneEditorIsEmpty);
+            deplacement();
 
         });
 

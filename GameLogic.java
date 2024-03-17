@@ -58,32 +58,32 @@ public class GameLogic {
 			}
 		}
 
-		public static void executerUneInstruction(Robot robot1, Robot robot2, Map map){
+		public static void executerUneInstruction(Robot robot1, Robot robot2, Map map, boolean oneEditorIsEmpty){
 			if(!robot1.getInstruction().isEmpty()&& !robot2.getInstruction().isEmpty()){
 				int rand1 = randomGen(1, 100);
 				int rand2 = randomGen(1, 100);
 				if(rand1<=rand2){
-					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
-					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map, oneEditorIsEmpty);
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map, oneEditorIsEmpty);
 					robot1.removeFirstInstruction();
 					robot2.removeFirstInstruction();
 				}
 				else{
-					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
-					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map, oneEditorIsEmpty);
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map, oneEditorIsEmpty);
 					robot1.removeFirstInstruction();
 					robot2.removeFirstInstruction();
 				}
 			}
 			if (robot1.getInstruction().isEmpty()) {
 				if (!robot2.getInstruction().isEmpty()){
-					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map, oneEditorIsEmpty);
 					robot2.removeFirstInstruction();
 				}
 			}
 			if (robot2.getInstruction().isEmpty()) {
 				while (!robot1.getInstruction().isEmpty()){
-					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map, oneEditorIsEmpty);
 					robot1.removeFirstInstruction();
 				}
 			}
