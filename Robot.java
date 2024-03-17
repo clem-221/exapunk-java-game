@@ -87,6 +87,10 @@ public class Robot {
     public void addInstruction(Instruction instru){
         instructions.add(instru);
     }
+    
+    public void removeFirstInstruction(){
+        instructions.remove(0);
+    }
 
     public void clearInstruction(){
         while(!instructions.isEmpty()){

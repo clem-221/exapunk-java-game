@@ -1,21 +1,11 @@
 package exapunks;
 import java.util.ListIterator;
 import java.util.Random;
+import exapunks.*;
 
 
 
 public class GameLogic {
-
-		@SuppressWarnings("unused")
-		private Robot robot;
-		@SuppressWarnings("unused")
-		private Map map;
-		
-		public GameLogic(Robot robot, Map map) {
-			
-			this.robot = robot;
-			this.map = map;
-		}
 		
 		public static void parsing(String instructions, Robot robot) {
 			//decoupe chaque bloc d'instruction en lignes
@@ -68,6 +58,37 @@ public class GameLogic {
 			}
 		}
 
+		public static void executerUneInstruction(Robot robot1, Robot robot2, Map map){
+			if(!robot1.getInstruction().isEmpty()&& !robot2.getInstruction().isEmpty()){
+				int rand1 = randomGen(1, 100);
+				int rand2 = randomGen(1, 100);
+				if(rand1<=rand2){
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
+					robot1.removeFirstInstruction();
+					robot2.removeFirstInstruction();
+				}
+				else{
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
+					robot1.removeFirstInstruction();
+					robot2.removeFirstInstruction();
+				}
+			}
+			if (robot1.getInstruction().isEmpty()) {
+				if (!robot2.getInstruction().isEmpty()){
+					Instruction.executeInstruction(robot2, robot2.getInstruction().get(0), map);
+					robot2.removeFirstInstruction();
+				}
+			}
+			if (robot2.getInstruction().isEmpty()) {
+				while (!robot1.getInstruction().isEmpty()){
+					Instruction.executeInstruction(robot1, robot1.getInstruction().get(0), map);
+					robot1.removeFirstInstruction();
+				}
+			}
+		}
+
 		public static int randomGen(int borneInf, int borneSup){
 			Random random = new Random();
  			int nb;
@@ -75,7 +96,6 @@ public class GameLogic {
  			return nb;
 		}
 
-		@SuppressWarnings("unused")
 		private static void displayPosition(Robot robot) {
 			//permet d'afficher la position actuelle du robot
 			System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");

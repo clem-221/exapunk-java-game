@@ -74,7 +74,7 @@ public class Zone_boutons extends JPanel {
         pause.setFont(police.deriveFont(20.0f));
 
         /*
-         * Définition de la couleur des noms des boutons
+         * Définitoion de la couleur des noms des boutons
          */
 
         step.setForeground(new Color(133, 142, 158));
@@ -99,7 +99,7 @@ public class Zone_boutons extends JPanel {
         InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getActionMap();
 
-        // Appuyer sur Ctrl + R pour faire un clic sur le bouton RUN
+        // Action pour Ctrl + R
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_R, InputEvent.CTRL_DOWN_MASK), "runAction");
         actionMap.put("runAction", new AbstractAction() {
             @Override
@@ -108,7 +108,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Appuyer sur Ctrl + P pour faire un clic sur le bouton PAUSE
+        // Action pour Ctrl + P
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.CTRL_DOWN_MASK), "pauseAction");
         actionMap.put("pauseAction", new AbstractAction() {
             @Override
@@ -117,7 +117,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Appuyer sur Ctrl + S pour faire un clic sur le bouton STEP
+        // Action pour Ctrl + S
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK), "stepAction");
         actionMap.put("stepAction", new AbstractAction() {
             @Override
@@ -126,7 +126,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Appuyer sur Ctrl + ESPACE pour faire un clic sur le bouton STOP 
+        // Action pour Ctrl + ESPACE
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_SPACE, InputEvent.CTRL_DOWN_MASK), "stopAction");
         actionMap.put("stopAction", new AbstractAction() {
             @Override
@@ -142,15 +142,14 @@ public class Zone_boutons extends JPanel {
             zoneAction.exa_1.editeur.setEditable(false);
             zoneAction.exa_2.editeur.setEditable(false);
 
-            //Sauvegarde des codes assembleurs de EXA1 et EXA2 dans des fichiers portant leurs noms
-            //puis affectation des fichiers de sauvegarder aux Files currentFile1 et currentFile2
             currentFile1 = SauvegarderTexteAssembleur.saveToFile("Exa1",zoneAction.exa_1.getZoneDeTexte());
             currentFile2 = SauvegarderTexteAssembleur.saveToFile("Exa2",zoneAction.exa_2.getZoneDeTexte());
-            if (currentFile1 != null && currentFile2 != null)  {
+            if (currentFile1 != null && currentFile2 != null && zoneAction.robot1.getInstruction().isEmpty() && zoneAction.robot2.getInstruction().isEmpty())  {
                 InputStream is1;
                 try {
                     is1 = new FileInputStream("Exa1");
                 } catch (FileNotFoundException e1) {
+                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -158,19 +157,19 @@ public class Zone_boutons extends JPanel {
                 try {
                     is2 = new FileInputStream("Exa2");
                 } catch (FileNotFoundException e1) {
+                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
                 InputStreamReader isr1 = new InputStreamReader(is1);
                 InputStreamReader isr2 = new InputStreamReader(is2);
-                @SuppressWarnings("resource")
                 BufferedReader br1 = new BufferedReader(isr1);
-                @SuppressWarnings("resource")
                 BufferedReader br2 = new BufferedReader(isr2);
                 String instr1;
                 try {
                     instr1 = br1.readLine();
                 } catch (IOException e1) {
+                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -178,6 +177,7 @@ public class Zone_boutons extends JPanel {
                 try {
                     instru2 = br2.readLine();
                 } catch (IOException e1) {
+                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                     return;
                 }
@@ -188,7 +188,6 @@ public class Zone_boutons extends JPanel {
                     try {
                         instr1 = br1.readLine();
                     } catch (IOException e1) {
-                        
                         e1.printStackTrace();
                         return;
                     }
@@ -198,42 +197,19 @@ public class Zone_boutons extends JPanel {
                     try {
                         instru2 = br2.readLine();
                     } catch (IOException e1) {
+                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                         return;
                     }
                 }
                 String str1 = build1.toString();
                 String str2 = build2.toString();
-                try {
-                    is1.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
-                try {
-                    is2.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
-                try {
-                    isr1.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
-                try {
-                    isr2.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
-                try {
-                    br1.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
-                try {
-                    br2.close();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
-                }
+                is1.close();
+                is2.close();
+                isr1.close();
+                isr2.close();
+                br1.close();
+                br2.close();
                 build1.delete(0, build1.length());
                 build2.delete(0, build2.length());
                 GameLogic.parsing(str1,zoneAction.robot1);
@@ -243,32 +219,118 @@ public class Zone_boutons extends JPanel {
                 }
                 GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map, zoneAction.oneEditorIsEmpty);
             }
-
+            currentFile1.delete();
+            currentFile2.delete();
+            currentFile1 = null;
+            currentFile2 = null;
             deplacement();
-            zoneAction.robot1.clearInstruction();
-            zoneAction.robot2.clearInstruction();
         });
 
         step.addActionListener(e->{
             //Rendre les éditeurs de texte inutilisables après appuie sur le bouton STEP
             zoneAction.exa_1.editeur.setEditable(false);
             zoneAction.exa_2.editeur.setEditable(false);
-
-            currentFile1 = SauvegarderTexteAssembleur.saveToFile("Exa1",zoneAction.exa_1.getZoneDeTexte());
-            currentFile2 = SauvegarderTexteAssembleur.saveToFile("Exa2",zoneAction.exa_2.getZoneDeTexte());
-            if (currentFile1 != null && currentFile2 != null)  {
-                executeNextLine(currentFile1);
-                executeNextLine(currentFile2);
+            if(zoneAction.robot1.getInstruction().isEmpty() && zoneAction.robot2.getInstruction().isEmpty() && currentFile1 == null && currentFile2 == null){
+                currentFile1 = SauvegarderTexteAssembleur.saveToFile("Exa1",zoneAction.exa_1.getZoneDeTexte());
+                currentFile2 = SauvegarderTexteAssembleur.saveToFile("Exa2",zoneAction.exa_2.getZoneDeTexte());
+                if (currentFile1 != null && currentFile2 != null)  {
+                    InputStream is1;
+                    try {
+                        is1 = new FileInputStream("Exa1");
+                    } catch (FileNotFoundException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
+                    InputStream is2;
+                    try {
+                        is2 = new FileInputStream("Exa2");
+                    } catch (FileNotFoundException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
+                    InputStreamReader isr1 = new InputStreamReader(is1);
+                    InputStreamReader isr2 = new InputStreamReader(is2);
+                    BufferedReader br1 = new BufferedReader(isr1);
+                    BufferedReader br2 = new BufferedReader(isr2);
+                    String instr1;
+                    try {
+                        instr1 = br1.readLine();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
+                    String instru2;
+                    try {
+                        instru2 = br2.readLine();
+                    } catch (IOException e1) {
+                        // TODO Auto-generated catch block
+                        e1.printStackTrace();
+                        return;
+                    }
+                    StringBuilder build1 = new StringBuilder();
+                    StringBuilder build2 = new StringBuilder();
+                    while (instr1 != null) {
+                        build1.append(instr1).append("\n");
+                        try {
+                            instr1 = br1.readLine();
+                        } catch (IOException e1) {
+                            e1.printStackTrace();
+                            return;
+                        }
+                    }
+                    while (instru2!= null) {
+                        build2.append(instru2).append("\n");
+                        try {
+                            instru2 = br2.readLine();
+                        } catch (IOException e1) {
+                            // TODO Auto-generated catch block
+                            e1.printStackTrace();
+                            return;
+                        }
+                    }
+                    String str1 = build1.toString();
+                    String str2 = build2.toString();
+                    is1.close();
+                    is2.close();
+                    isr1.close();
+                    isr2.close();
+                    br1.close();
+                    br2.close();
+                    build1.delete(0, build1.length());
+                    build2.delete(0, build2.length());
+                    GameLogic.parsing(str1,zoneAction.robot1);
+                    GameLogic.parsing(str2,zoneAction.robot2);
+                }
             }
+            GameLogic.executerUneInstruction(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
+
         });
 
         stop.addActionListener(e->{
-            //Rendre les éditeurs de texte à nouveau éditable après appuie sur le bouton STOP
+            //Rendre les editeurs textes reutilisable et reinitialise la position des robots
+
+            //modification sur la map
+            zoneAction.map.terrains[zoneAction.robot1.getX()][zoneAction.robot1.getY()].setEstObstacle(false);
+            zoneAction.map.terrains[zoneAction.robot2.getX()][zoneAction.robot2.getY()].setEstObstacle(false);
+            //reinitialisation de la position des robots
+            zoneAction.robot1.setX(zoneAction.terrain.map.getX1());
+            zoneAction.robot1.setY(zoneAction.terrain.map.getY1());
+            zoneAction.robot2.setX(zoneAction.terrain.map.getX2());
+            zoneAction.robot2.setY(zoneAction.terrain.map.getY2());
+            //modification sur la map
+            zoneAction.map.terrains[zoneAction.robot1.getX()][zoneAction.robot1.getY()].setEstObstacle(true);
+            zoneAction.map.terrains[zoneAction.robot2.getX()][zoneAction.robot2.getY()].setEstObstacle(true);
+            //affichage des modification
+            deplacement();
+            //clear de la liste d'instruction des robots
+            zoneAction.robot1.clearInstruction();
+            zoneAction.robot2.clearInstruction();
+            //debloquage des zones de texte
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
-
-           // zoneAction.map.positionsInitiales();
-            deplacement();
         });
 
         pause.addActionListener(e->{
@@ -276,6 +338,23 @@ public class Zone_boutons extends JPanel {
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
         });
+    }
+    
+    public void executeFile(File currentFile) {
+        if (currentFile == null) {
+            JOptionPane.showMessageDialog(null, "No file selected.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(currentFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // Execute each line here (for demonstration purposes, let's just display each line)
+                JOptionPane.showMessageDialog(null, line);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null, "Error reading file: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     public void executeNextLine(File currentFile) {
@@ -305,7 +384,6 @@ public class Zone_boutons extends JPanel {
             for(int j = 0; j < 5; j++){
                 if(!zoneAction.map.terrains[i][j].EstObstacle()){
                     zoneAction.terrain.matrixJeu[i][j] = 0;
-
                 }
                 
                 if(zoneAction.robot1.getX() == i && zoneAction.robot1.getY()==j){
