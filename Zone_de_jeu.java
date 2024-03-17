@@ -8,7 +8,6 @@ import javax.swing.JPanel;
 
 public class Zone_de_jeu extends JPanel{
     ExapunkRobot exa = new ExapunkRobot();
-    MusiqueDeFond musiqueZoneDeJeu = new MusiqueDeFond();
     Map map;
     int[][] matrixJeu ;
     
@@ -56,7 +55,7 @@ public class Zone_de_jeu extends JPanel{
         g.setColor(Color.PINK);
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 5; j++){
-                if(matrixJeu[i][j] >0){
+                if(matrixJeu[i][j] > 0){
                     exa.paintExa(g, i, j, matrixJeu[i][j]);
                 }
             }

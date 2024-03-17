@@ -163,7 +163,9 @@ public class Zone_boutons extends JPanel {
                 }
                 InputStreamReader isr1 = new InputStreamReader(is1);
                 InputStreamReader isr2 = new InputStreamReader(is2);
+                @SuppressWarnings("resource")
                 BufferedReader br1 = new BufferedReader(isr1);
+                @SuppressWarnings("resource")
                 BufferedReader br2 = new BufferedReader(isr2);
                 String instr1;
                 try {
@@ -235,8 +237,7 @@ public class Zone_boutons extends JPanel {
                 GameLogic.parsing(str2,zoneAction.robot2);
                 GameLogic.execution(zoneAction.robot1, zoneAction.robot2, zoneAction.map);
             }
-            currentFile1.delete();
-            currentFile2.delete();
+
             deplacement();
         });
 
@@ -257,6 +258,8 @@ public class Zone_boutons extends JPanel {
             //Rendre les éditeurs de texte à nouveau éditable après appuie sur le bouton STOP
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
+            currentFile1.delete();
+            currentFile2.delete();
         });
 
         pause.addActionListener(e->{
@@ -303,6 +306,18 @@ public class Zone_boutons extends JPanel {
     }
 
     public void deplacement(){
+        zoneAction.terrain.afficherMatriceJeu();
+        System.out.println("\n \n");
+        System.out.println("x1= "+zoneAction.robot1.getX()+"  y1= "+zoneAction.robot1.getY()+"\n");
+        System.out.println("x2= "+zoneAction.robot2.getX()+"  y2= "+zoneAction.robot2.getY()+"\n");
+            // Mettre à jour la position du robot 1 dans la carte
+        zoneAction.map.setX1(zoneAction.robot1.getX());
+        zoneAction.map.setY1(zoneAction.robot1.getY());
+        
+        // Mettre à jour la position du robot 2 dans la carte
+        zoneAction.map.setX2(zoneAction.robot2.getX());
+        zoneAction.map.setY2(zoneAction.robot2.getY());
+
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 5; j++){
                 if(!zoneAction.map.terrains[i][j].isEstObstacle()){
@@ -313,11 +328,18 @@ public class Zone_boutons extends JPanel {
                     if(zoneAction.robot1.getX() == i && zoneAction.robot1.getY()==j){
                         zoneAction.terrain.matrixJeu[j][i] = 1;
                     }else{
-                        zoneAction.terrain.matrixJeu[i][j] = 2;
+                        zoneAction.terrain.matrixJeu[j][i] = 2;
                     }
                 }
             }
         }
+            // Mettre à jour la position du robot 1 dans la carte
+            zoneAction.map.setX1(zoneAction.robot1.getX());
+            zoneAction.map.setY1(zoneAction.robot1.getY());
+            
+            // Mettre à jour la position du robot 2 dans la carte
+            zoneAction.map.setX2(zoneAction.robot2.getX());
+            zoneAction.map.setY2(zoneAction.robot2.getY());
         zoneAction.terrain.afficherMatriceJeu();
         System.out.println("\n \n");
         System.out.println("x1= "+zoneAction.robot1.getX()+"  y1= "+zoneAction.robot1.getY()+"\n");

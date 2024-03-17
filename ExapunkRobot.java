@@ -5,7 +5,7 @@ import java.awt.*;
 public class ExapunkRobot extends JPanel {
     
     // Méthode pour dessiner le robot
-    public void paintExa(Graphics g, int x, int y, int rt){
+    public void paintExa(Graphics g, int y, int x, int rt){
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
         g.fillOval(130 + (x * 160) + (x*50) + 5, 25 + (y * 130) + (y*50) + 25, 80,80);

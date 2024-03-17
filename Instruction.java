@@ -1,8 +1,6 @@
 package exapunks;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
-import exapunks.*;
 
 
 public class Instruction {
@@ -343,6 +341,7 @@ public class Instruction {
 		}
     }
     
+	@SuppressWarnings("unused")
 	private static void executerTest(Robot robot, Instruction instru){
 		int l = instru.arguments.length;
 		if (l != 3){

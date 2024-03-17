@@ -27,7 +27,7 @@ public class ZoneMission extends JPanel{
 
         //Mission à accomplir
         zoneMission.setText("Mission:\n");
-        zoneMission.setText("Faite en sorte que les robots intervertissent\nleurs positions initiales:\n\n-EXA1 doit prendre la place de EXA2\n-EXA2 doit prendre la place de EXA1.");
+        zoneMission.setText("Faites en sorte que les robots intervertissent\nleurs positions initiales:\n\n-EXA1 doit prendre la place de EXA2,\n-EXA2 doit prendre la place de EXA1.");
 
         
         setOpaque(false);

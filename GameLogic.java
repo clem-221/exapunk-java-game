@@ -1,13 +1,14 @@
 package exapunks;
 import java.util.ListIterator;
 import java.util.Random;
-import exapunks.*;
 
 
 
 public class GameLogic {
 
+		@SuppressWarnings("unused")
 		private Robot robot;
+		@SuppressWarnings("unused")
 		private Map map;
 		
 		public GameLogic(Robot robot, Map map) {
@@ -74,6 +75,7 @@ public class GameLogic {
  			return nb;
 		}
 
+		@SuppressWarnings("unused")
 		private static void displayPosition(Robot robot) {
 			//permet d'afficher la position actuelle du robot
 			System.out.println("Position actuelle du robot : (" + robot.getX() + ", " + robot.getY() + ")");

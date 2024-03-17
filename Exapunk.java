@@ -13,6 +13,7 @@ import javax.swing.JScrollPane;
 
 
 public class Exapunk extends JFrame {
+    MusiqueDeFond musiqueZoneDeJeu = new MusiqueDeFond();
     public Robot robot1;
     public Robot robot2;
     public Map map;

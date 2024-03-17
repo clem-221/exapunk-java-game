@@ -10,6 +10,7 @@ public class Robot {
     //entier privé du robot
     private int p;
     //fichier tenu par le robot
+    @SuppressWarnings("unused")
     private File file;
     //entier global a tous les robots
     private int t;
