@@ -12,6 +12,10 @@ public class ExapunkRobot extends JPanel {
     public void paintExa(Graphics g, int y, int x, int rt){
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
+        if (rt == 1){
+            g.setColor((Color.PINK));
+        }else
+            g.setColor(Color.LIGHT_GRAY);
 
         //Dessin du cercle avec l'aide des coordonnées d'une plateforme de la zone de jeu
         g.fillOval(130 + (x * 160) + (x*50) + 5, 25 + (y * 130) + (y*50) + 25, 80,80);
@@ -43,6 +47,5 @@ public class ExapunkRobot extends JPanel {
         g.setFont(police.deriveFont(Font.BOLD,20.0f));
         g.setColor(Color.WHITE);
         g.drawString("XA " + rt, 130 + (x * 160) + (x*50) + 20 , 25 + (y * 130) + (y*50) + 75);
-        g.setColor(Color.lightGray);
     }
 }
