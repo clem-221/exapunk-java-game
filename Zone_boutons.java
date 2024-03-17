@@ -74,7 +74,7 @@ public class Zone_boutons extends JPanel {
         pause.setFont(police.deriveFont(20.0f));
 
         /*
-         * Définitoion de la couleur des noms des boutons
+         * Définition de la couleur des noms des boutons
          */
 
         step.setForeground(new Color(133, 142, 158));
@@ -99,7 +99,7 @@ public class Zone_boutons extends JPanel {
         InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getActionMap();
 
-        // Action pour Ctrl + R
+        // Appuyer sur Ctrl + R pour faire un clic sur le bouton RUN
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_R, InputEvent.CTRL_DOWN_MASK), "runAction");
         actionMap.put("runAction", new AbstractAction() {
             @Override
@@ -108,7 +108,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Action pour Ctrl + P
+        // Appuyer sur Ctrl + P pour faire un clic sur le bouton PAUSE
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.CTRL_DOWN_MASK), "pauseAction");
         actionMap.put("pauseAction", new AbstractAction() {
             @Override
@@ -117,7 +117,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Action pour Ctrl + S
+        // Appuyer sur Ctrl + S pour faire un clic sur le bouton STEP
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK), "stepAction");
         actionMap.put("stepAction", new AbstractAction() {
             @Override
@@ -126,7 +126,7 @@ public class Zone_boutons extends JPanel {
             }
         });
 
-        // Action pour Ctrl + ESPACE
+        // Appuyer sur Ctrl + ESPACE pour faire un clic sur le bouton STOP 
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_SPACE, InputEvent.CTRL_DOWN_MASK), "stopAction");
         actionMap.put("stopAction", new AbstractAction() {
             @Override
@@ -142,6 +142,8 @@ public class Zone_boutons extends JPanel {
             zoneAction.exa_1.editeur.setEditable(false);
             zoneAction.exa_2.editeur.setEditable(false);
 
+            //Sauvegarde des codes assembleurs de EXA1 et EXA2 dans des fichiers portant leurs noms
+            //puis affectation des fichiers de sauvegarder aux Files currentFile1 et currentFile2
             currentFile1 = SauvegarderTexteAssembleur.saveToFile("Exa1",zoneAction.exa_1.getZoneDeTexte());
             currentFile2 = SauvegarderTexteAssembleur.saveToFile("Exa2",zoneAction.exa_2.getZoneDeTexte());
             if (currentFile1 != null && currentFile2 != null)  {
@@ -261,8 +263,6 @@ public class Zone_boutons extends JPanel {
             //Rendre les éditeurs de texte à nouveau éditable après appuie sur le bouton STOP
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
-            currentFile1.delete();
-            currentFile2.delete();
         });
 
         pause.addActionListener(e->{
@@ -270,23 +270,6 @@ public class Zone_boutons extends JPanel {
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
         });
-    }
-    
-    public void executeFile(File currentFile) {
-        if (currentFile == null) {
-            JOptionPane.showMessageDialog(null, "No file selected.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(currentFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                // Execute each line here (for demonstration purposes, let's just display each line)
-                JOptionPane.showMessageDialog(null, line);
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(null, "Error reading file: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
     }
 
     public void executeNextLine(File currentFile) {

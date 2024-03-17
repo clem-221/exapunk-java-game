@@ -65,11 +65,6 @@ public class Exapunk extends JFrame {
         setVisible(true);
 
     }
-    
-    //Méthode pour vérifier si la mission est accomplie
-    public boolean isMissionAccomplished() {
-        return true;
-    }
 
     // Méthode pour afficher un message à l'utilisateur sous forme de boîte de dialogue
     public void afficherMessage(String message) {
