@@ -21,7 +21,7 @@ public class Terrain {
                             entiers.add(i);
                         break;
                     default:
-                        if (i==2 || i==3 || i==4)
+                        if (i==2 || i==3 || i==1)
                             entiers.add(i);
                         break;        
                 }
@@ -81,7 +81,7 @@ public class Terrain {
     }
 }
 
-    public boolean isEstObstacle() {
+    public boolean EstObstacle() {
         return estObstacle;
     }
 

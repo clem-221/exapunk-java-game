@@ -23,7 +23,7 @@ public class Editeur_de_texte extends JPanel{
         label.setForeground(new Color(157, 160, 190));
         add("North", label);
 
-        //Pour définir la taille des écritures dans l'éditeur de texte
+        //Pour définir la taille et l'épaisseur des écritures dans l'éditeur de texte
         Font police = getFont();
         editeur.setFont(police.deriveFont(Font.BOLD,20.0f));
 

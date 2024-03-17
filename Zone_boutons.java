@@ -263,6 +263,9 @@ public class Zone_boutons extends JPanel {
             //Rendre les éditeurs de texte à nouveau éditable après appuie sur le bouton STOP
             zoneAction.exa_1.editeur.setEditable(true);
             zoneAction.exa_2.editeur.setEditable(true);
+
+           // zoneAction.map.positionsInitiales();
+            deplacement();
         });
 
         pause.addActionListener(e->{
@@ -292,37 +295,26 @@ public class Zone_boutons extends JPanel {
     }
 
     public void deplacement(){
-                
-            // Mettre à jour la position du robot 1 dans la carte
-        zoneAction.map.setX1(zoneAction.robot1.getX());
-        zoneAction.map.setY1(zoneAction.robot1.getY());
-        
-        // Mettre à jour la position du robot 2 dans la carte
-        zoneAction.map.setX2(zoneAction.robot2.getX());
-        zoneAction.map.setY2(zoneAction.robot2.getY());
+        zoneAction.terrain.afficherMatriceJeu();
+        System.out.println("\n \n");
 
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 5; j++){
-                if(!zoneAction.map.terrains[i][j].isEstObstacle()){
-                    zoneAction.terrain.matrixJeu[j][i] = 0;
+                if(!zoneAction.map.terrains[i][j].EstObstacle()){
+                    zoneAction.terrain.matrixJeu[i][j] = 0;
 
                 }
-                if(zoneAction.map.terrains[i][j].isEstObstacle()){
-                    if(zoneAction.robot1.getX() == i && zoneAction.robot1.getY()==j){
-                        zoneAction.terrain.matrixJeu[j][i] = 1;
-                    }else{
-                        zoneAction.terrain.matrixJeu[j][i] = 2;
-                    }
+                
+                if(zoneAction.robot1.getX() == i && zoneAction.robot1.getY()==j){
+                        zoneAction.terrain.matrixJeu[i][j] = 1;
                 }
+                
+                if(zoneAction.robot2.getX() == i && zoneAction.robot2.getY()==j){
+                        zoneAction.terrain.matrixJeu[i][j] = 2;
+                }
+                
             }
         }
-            // Mettre à jour la position du robot 1 dans la carte
-            zoneAction.map.setX1(zoneAction.robot1.getX());
-            zoneAction.map.setY1(zoneAction.robot1.getY());
-            
-            // Mettre à jour la position du robot 2 dans la carte
-            zoneAction.map.setX2(zoneAction.robot2.getX());
-            zoneAction.map.setY2(zoneAction.robot2.getY());
         zoneAction.terrain.afficherMatriceJeu();
         System.out.println("\n \n");
         System.out.println("x1= "+zoneAction.robot1.getX()+"  y1= "+zoneAction.robot1.getY()+"\n");

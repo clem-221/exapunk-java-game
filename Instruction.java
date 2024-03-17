@@ -414,31 +414,65 @@ public class Instruction {
 			if (link.contains(Integer.valueOf(instru.arguments[0]))){
 				switch (Integer.valueOf(instru.arguments[0])){
 					case (1):
-						//deplacement vers le haut
-						robot.setY(robot.getY()-1);
-						map.terrains[robot.getX()][robot.getY()+1].setEstObstacle(false);
+						/*
+						 * deplacement vers le haut du robot
+						 * vérifie d'abord si la valeur getX() du robot après décrémentation est 
+						 * égal à -1 ou si la plateforme de coordonnées [robot.getX() - 1][robot.getY()] 
+						 * contient un robot
+						 */
+
+						//
+						if(robot.getX() - 1 == -1 || map.terrains[robot.getX() - 1][robot.getY()].EstObstacle()){
+							System.err.println("Vous êtes à la limite du terrain.");
+							return;
+						}
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(false);
+
+						robot.setX(robot.getX() - 1);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
+
 						break;
 					
 					case (2):
 						//deplacement vers le droite
-						robot.setX(robot.getX()+1);
-						map.terrains[robot.getX()-1][robot.getY()].setEstObstacle(false);
+						if(robot.getY() + 1 == 5 || map.terrains[robot.getX()][robot.getY() + 1].EstObstacle()){
+							System.err.println("Vous êtes à la limite du terrain.");
+							return;
+						}
+
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(false);
+
+						robot.setY(robot.getY()+1);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
+
 						break;
 					
 					case (3):
 						//deplacement vers le bas
-						robot.setY(robot.getY()+1);
-						map.terrains[robot.getX()][robot.getY()-1].setEstObstacle(false);
+						if(robot.getX() + 1 == 5 || map.terrains[robot.getX() + 1][robot.getY()].EstObstacle()){
+							System.err.println("Vous êtes à la limite du terrain.");
+							return;
+						}
+
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(false);
+
+						robot.setX(robot.getX()+1);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
+
 						break;
 					
 					case (4):
 						//deplacement vers la gauche
-						robot.setX(robot.getX()-1);
-						map.terrains[robot.getX()+1][robot.getY()].setEstObstacle(false);
+						if(robot.getY() - 1 == -1 || map.terrains[robot.getX()][robot.getY() - 1].EstObstacle()){
+							System.err.println("Vous êtes à la limite du terrain.");
+							return;
+						}
+
+						map.terrains[robot.getX()][robot.getY()].setEstObstacle(false);
+
+						robot.setY(robot.getY()-1);
 						map.terrains[robot.getX()][robot.getY()].setEstObstacle(true);
+
 						break;
 					
 					default:

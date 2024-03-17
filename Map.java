@@ -5,7 +5,7 @@ public class Map {
     
     
     //position initiale des deux robots
-    public int x1 = 0;
+    public int x1 = 2;
     public int y1 = 0;
     public int x2 = 3;
     public int y2 = 1;
@@ -22,6 +22,13 @@ public class Map {
         terrains[x2][y2].setEstObstacle(true);
 
     }
+
+    /*public void positionsInitiales(){
+        x1 = 0;
+        y1 = 0;
+        x2 = 3;
+        y2 = 1;
+    }*/
 
     // Méthode pour charger un niveau avec des obstacles et un objectif
     public void chargerNiveau() {
@@ -48,7 +55,7 @@ public class Map {
     public void afficher() {
         for (Terrain[] ligne : terrains) {
             for (Terrain terrain : ligne) {
-                if (terrain.isEstObstacle()) {
+                if (terrain.EstObstacle()) {
                     System.out.print("#"); // Afficher un obstacle
                 } else {
                     System.out.print(" "); // Afficher un espace vide
@@ -58,20 +65,4 @@ public class Map {
         }
     }
 
-    public void setX1(int x1) {
-        this.x1 = x1;
-    }
-
-    public void setY1(int y1) {
-        this.y1 = y1;
-    }
-
-    public void setX2(int x2) {
-        this.x2 = x2;
-    }
-
-    public void setY2(int y2) {
-        this.y2 = y2;
-
-    }
 }
