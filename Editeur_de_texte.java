@@ -25,7 +25,7 @@ public class Editeur_de_texte extends JPanel{
 
         //Pour définir la taille des écritures dans l'éditeur de texte
         Font police = getFont();
-        editeur.setFont(police.deriveFont(20.0f));
+        editeur.setFont(police.deriveFont(Font.BOLD,20.0f));
 
         //Taille de l'éditeur de texte
         editeur.setPreferredSize(new Dimension(500, 300)); // Largeur: 500, Hauteur: 400
