@@ -4,19 +4,13 @@ Une reproduction simplifiée du célèbre jeu de réflexion et de programmation,
 📝 Présentation du projet
 Ce projet consiste à recréer les mécaniques de base d'EXAPUNK en utilisant le langage Java. 
 L'objectif était de manipuler les interfaces graphiques et la gestion d'événements en temps réel.
-J’étais chargé de tout ce qui touche à l’affichage de la fenêtre du jeu et des robots, l’interface, le design mais aussi les actions après appuie sur un
-bouton (que ce soit le bouton RUN, STEP, PAUSE ou bien STOP, par raccourci clavier ou bien par clic avec la souris) .
+J’étais chargé de tout ce qui touche à l’affichage de la fenêtre du jeu et des robots, l’interface, le design mais aussi les actions après appuie sur un bouton (que ce soit le bouton RUN, STEP, PAUSE ou bien STOP, par raccourci clavier ou bien par clic avec la souris) .
 
--Mes principaux défis lors de la création de l'interface graphique furent de réussir à créer le plateau sur lequel les robots exapunks pourraient se déplacer,
-avec les bonnes dimensions, d'intégrer les éditeurs de textes utilisés par le joueur pour faire déplacer les robots, mais surtout de réussisr à coordoner le tout
-avec le code fourni par le responsable des événements asynchrones.
-Après plusieurs tests, j'ai réussi à avoir un résulat satisfaisant niveau graphique, et à faire en sorte que les actions listener soient correctement synchronisés 
-avec les tous les éléments composant l'interface graphique.
+-Mes principaux défis lors de la création de l'interface graphique furent de réussir à créer le plateau sur lequel les robots exapunks pourraient se déplacer, avec les bonnes dimensions, d'intégrer les éditeurs de textes utilisés par le joueur pour faire déplacer les robots, mais surtout de réussisr à coordoner le tout avec le code fourni par le responsable des événements asynchrones.
+Après plusieurs tests, j'ai réussi à avoir un résulat satisfaisant niveau graphique, et à faire en sorte que les actions listener soient correctement synchronisés avec les tous les éléments composant l'interface graphique.
 
 -Ce que j’aurai fait différemment si j’avais recommencé le projet
-J’aurai approfondi mes recherches pour améliorer le design du jeu, notamment la police des écritures, changer le design des boutons afin qu’ils ressemblent un peu
-plus aux boutons que l’on retrouve dans les vrais jeux vidéos. j'aurai également appris à créer plusieurs fenêtres interconnectées afin voir le changement de fenêtre
-aptès chaque niveau dans le jeu.
+J’aurai approfondi mes recherches pour améliorer le design du jeu, notamment la police des écritures, changer le design des boutons afin qu’ils ressemblent un peu plus aux boutons que l’on retrouve dans les vrais jeux vidéos. j'aurai également appris à créer plusieurs fenêtres interconnectées afin voir le changement de fenêtre aptès chaque niveau dans le jeu.
 
 Vous verrez plus en détail les classes que j'ai eu l'occasison d'inplémenter dans mon rapport de projet.
 
@@ -37,7 +31,7 @@ Compiler le projet : (Si tu utilises un IDE comme IntelliJ ou Eclipse, importe s
 Lancer le jeu : Exécuter la classe principale (ex: Main.java).
 
 👤 Auteurs
-Clément SENE - Étudiant en licence 2 Informatique | Responsable du développement de l'interface graphique (Swing), gestion des entrées clavieret souris, et intégration audio. | LinkedIn : linkedin.com/in/clement-sene  
+Clément SENE - Étudiant en licence 2 Informatique | Responsable du développement de l'interface graphique (Swing), gestion des entrées clavier et souris, et intégration audio. | LinkedIn : linkedin.com/in/clement-sene  
 Kaba SAKHO - Étudiant en licence 2 Informatique | Chef de projet
 Badr - Étudiant en licence 2 Informatique | Responsable du code métier
 Sara - Étudiant en licence 2 Informatique | Responsable 
